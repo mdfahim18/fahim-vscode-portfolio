@@ -14,6 +14,7 @@ import { TerminalPanel } from "@/components/terminal-panel";
 import { AIAssistantPanel } from "@/components/ai-panel";
 import { useUIStore, type SidebarView } from "@/store/ui-store";
 import { useThemeStore } from "@/store/theme-store";
+import { NormalNavbar } from "@/components/normal-navbar";
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -39,6 +40,8 @@ export default function VSCodePage() {
   const isSidebarOpen = useUIStore((s) => s.isSidebarOpen);
   const activeSidebarView = useUIStore((s) => s.activeSidebarView);
   const closeSidebar = useUIStore((s) => s.closeSidebar);
+  const viewMode = useUIStore((s) => s.viewMode);
+  const toggleViewMode = useUIStore((s) => s.toggleViewMode);
   const initTheme = useThemeStore((s) => s.initTheme);
 
   const isTablet = useMediaQuery("(min-width: 768px)");
@@ -58,6 +61,29 @@ export default function VSCodePage() {
     "w-1 bg-[#262626] hover:bg-vs-accent transition-colors cursor-col-resize";
   const vSeparator =
     "h-1 bg-[#262626] hover:bg-vs-accent transition-colors cursor-row-resize";
+
+  if (viewMode !== "ide") {
+    return (
+      <div className="min-h-screen w-full bg-[#0a0a0a] p-4 sm:p-6 md:p-8 pt-14 sm:pt-16 md:pt-16">
+        <NormalNavbar />
+        <div className="max-w-md w-full mx-auto text-center space-y-6 mt-6 sm:mt-8">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
+            Fahim Portfolio
+          </h1>
+          <p className="text-gray-400 text-sm sm:text-base">
+            Click below to open the IDE-style portfolio.
+          </p>
+          <button
+            type="button"
+            onClick={toggleViewMode}
+            className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#007acc] hover:bg-[#005a9e] text-white rounded-md font-medium transition-colors"
+          >
+            Open IDE
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="h-screen w-full overflow-hidden overflow-x-hidden flex">

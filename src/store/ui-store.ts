@@ -10,14 +10,18 @@ export type SidebarView =
 interface UIState {
   isSidebarOpen: boolean;
   activeSidebarView: SidebarView;
+  viewMode: "normal" | "ide";
   toggleSidebar: (view: SidebarView) => void;
   openSidebar: (view: SidebarView) => void;
   closeSidebar: () => void;
+  setViewMode: (mode: "normal" | "ide") => void;
+  toggleViewMode: () => void;
 }
 
 export const useUIStore = create<UIState>((set, get) => ({
   isSidebarOpen: true,
   activeSidebarView: "explorer",
+  viewMode: "normal",
 
   toggleSidebar: (view) => {
     const { isSidebarOpen, activeSidebarView } = get();
@@ -40,4 +44,7 @@ export const useUIStore = create<UIState>((set, get) => ({
 
   openSidebar: (view) => set({ isSidebarOpen: true, activeSidebarView: view }),
   closeSidebar: () => set({ isSidebarOpen: false }),
+
+  setViewMode: (mode) => set({ viewMode: mode }),
+  toggleViewMode: () => set((state) => ({ viewMode: state.viewMode === "normal" ? "ide" : "normal" })),
 }));

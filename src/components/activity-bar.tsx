@@ -1,6 +1,6 @@
 "use client";
 
-import { FileText, Search, GitBranch, Package, Settings } from "lucide-react";
+import { FileText, Search, GitBranch, Package, Settings, LogOut } from "lucide-react";
 import { useUIStore, type SidebarView } from "@/store/ui-store";
 
 interface Item {
@@ -21,6 +21,7 @@ export function ActivityBar() {
   const isSidebarOpen = useUIStore((s) => s.isSidebarOpen);
   const activeSidebarView = useUIStore((s) => s.activeSidebarView);
   const toggleSidebar = useUIStore((s) => s.toggleSidebar);
+  const toggleViewMode = useUIStore((s) => s.toggleViewMode);
 
   return (
     <div className="h-full bg-vs-activity-bar-bg flex flex-col items-center pt-4 border-r border-vs-border">
@@ -47,6 +48,16 @@ export function ActivityBar() {
           </button>
         );
       })}
+
+      <button
+        type="button"
+        onClick={toggleViewMode}
+        className="relative flex h-12 w-12 cursor-pointer items-center justify-center rounded bg-red-900/30 text-red-400 hover:bg-red-900/50 hover:text-red-300 mt-auto mb-4 transition-colors"
+        title="Exit IDE"
+        aria-label="Exit IDE"
+      >
+        <LogOut size={20} />
+      </button>
     </div>
   );
 }
