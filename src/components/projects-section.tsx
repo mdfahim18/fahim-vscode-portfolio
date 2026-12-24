@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Search,
   ChevronDown,
@@ -16,11 +16,39 @@ import { projects, projectFilters } from "@/data/projects";
 const ITEMS_PER_PAGE = 6;
 
 export function ProjectsSection() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeFilter, setActiveFilter] = useState("All");
+  const [sortBy, setSortBy] = useState<"stars" | "newest">("stars");
   const [page, setPage] = useState(1);
-  const totalPages = Math.ceil(projects.length / ITEMS_PER_PAGE);
-  const visibleProjects = projects.slice(
-    (page - 1) * ITEMS_PER_PAGE,
-    page * ITEMS_PER_PAGE
+
+  const filteredProjects = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+
+    const list = projects.filter((p) => {
+      const matchesFilter =
+        activeFilter === "All" ||
+        p.stack.some((s) => s.toLowerCase() === activeFilter.toLowerCase());
+      const matchesSearch =
+        query === "" ||
+        p.name.toLowerCase().includes(query) ||
+        p.description.toLowerCase().includes(query) ||
+        p.tags.some((t) => t.toLowerCase().includes(query));
+      return matchesFilter && matchesSearch;
+    });
+
+    return [...list].sort((a, b) =>
+      sortBy === "stars" ? b.stars - a.stars : b.id - a.id
+    );
+  }, [searchQuery, activeFilter, sortBy]);
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filteredProjects.length / ITEMS_PER_PAGE)
+  );
+  const currentPage = Math.min(page, totalPages);
+  const visibleProjects = filteredProjects.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
   );
 
   return (
@@ -54,20 +82,29 @@ export function ProjectsSection() {
                 type="text"
                 placeholder="Search projects, tags..."
                 aria-label="Search projects"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setPage(1);
+                }}
                 className="w-full pl-10 pr-4 py-2.5 bg-[#0a0a0a]/60 border border-white/10 rounded-lg text-sm text-[#EFEFEF] placeholder:text-[#EFEFEF]/40 font-sans focus:outline-none focus:border-[#EB4100]/60 transition-colors"
               />
             </div>
 
             <div className="relative sm:w-44 shrink-0">
               <select
-                defaultValue="Most Stars"
+                value={sortBy}
+                onChange={(e) => {
+                  setSortBy(e.target.value as "stars" | "newest");
+                  setPage(1);
+                }}
                 aria-label="Sort projects"
                 className="w-full appearance-none cursor-pointer bg-[#0a0a0a]/60 border border-[#EB4100]/40 rounded-lg pl-3 pr-9 py-2.5 text-sm text-[#EFEFEF] font-sans focus:outline-none focus:border-[#EB4100] transition-colors"
               >
-                <option value="Most Stars" className="bg-[#0a0a0a] text-[#EFEFEF]">
+                <option value="stars" className="bg-[#0a0a0a] text-[#EFEFEF]">
                   Most Stars
                 </option>
-                <option value="Newest" className="bg-[#0a0a0a] text-[#EFEFEF]">
+                <option value="newest" className="bg-[#0a0a0a] text-[#EFEFEF]">
                   Newest
                 </option>
               </select>
@@ -81,11 +118,15 @@ export function ProjectsSection() {
           {/* Filter pills */}
           <div className="flex items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
             {projectFilters.map((filter) => {
-              const isActive = filter === "All";
+              const isActive = filter === activeFilter;
               return (
                 <button
                   key={filter}
                   type="button"
+                  onClick={() => {
+                    setActiveFilter(filter);
+                    setPage(1);
+                  }}
                   className={`shrink-0 flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-xs font-sans font-medium cursor-pointer transition-colors ${
                     isActive
                       ? "border-[#EB4100] bg-[#EB4100] text-[#030303]"
@@ -101,10 +142,15 @@ export function ProjectsSection() {
 
           {/* Count */}
           <p className="text-xs font-sans text-[#EFEFEF]/50">
-            {projects.length} projects found
+            {filteredProjects.length} projects found
           </p>
 
-          {/* Project cards grid */}
+          {/* Project cards grid / empty state */}
+          {filteredProjects.length === 0 ? (
+            <p className="text-sm font-sans text-[#EFEFEF]/50 py-8 text-center">
+              No projects found matching your search.
+            </p>
+          ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleProjects.map((p) => (
               <a
@@ -192,13 +238,14 @@ export function ProjectsSection() {
               </a>
             ))}
           </div>
+          )}
 
           {/* Pagination */}
           <div className="mt-8 flex items-center justify-center gap-2">
             <button
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              disabled={page === 1}
+              disabled={currentPage === 1}
               aria-label="Previous page"
               className="w-8 h-8 flex items-center justify-center rounded-md bg-white/5 text-[#EFEFEF]/60 hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
@@ -212,9 +259,9 @@ export function ProjectsSection() {
                   type="button"
                   onClick={() => setPage(pageNumber)}
                   aria-label={`Go to page ${pageNumber}`}
-                  aria-current={page === pageNumber ? "page" : undefined}
+                  aria-current={currentPage === pageNumber ? "page" : undefined}
                   className={`w-8 h-8 flex items-center justify-center rounded-md text-xs transition-colors cursor-pointer ${
-                    page === pageNumber
+                    currentPage === pageNumber
                       ? "bg-[#EB4100] text-black font-bold"
                       : "bg-white/5 text-[#EFEFEF]/60 hover:bg-white/10"
                   }`}
@@ -227,7 +274,7 @@ export function ProjectsSection() {
             <button
               type="button"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              disabled={page === totalPages}
+              disabled={currentPage === totalPages}
               aria-label="Next page"
               className="w-8 h-8 flex items-center justify-center rounded-md bg-white/5 text-[#EFEFEF]/60 hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
             >
