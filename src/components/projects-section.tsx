@@ -37,9 +37,10 @@ export function ProjectsSection() {
       return matchesFilter && matchesSearch;
     });
 
-    return [...list].sort((a, b) =>
-      sortBy === "stars" ? b.stars - a.stars : b.id - a.id
-    );
+    return [...list].sort((a, b) => {
+      if (sortBy === "newest") return b.id - a.id;
+      return b.stars - a.stars;
+    });
   }, [searchQuery, activeFilter, sortBy]);
 
   const totalPages = Math.max(
@@ -196,13 +197,13 @@ export function ProjectsSection() {
                     <span className="text-base font-bold text-[#EFEFEF]">
                       {p.name}
                     </span>
-                    {p.status && (
-                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#EB4100]/15 text-[#EB4100] border border-[#EB4100]/30 uppercase">
-                        {p.status}
+                    {p.status?.toLowerCase() === "popular" && (
+                      <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#EB4100]/15 text-[#EB4100] border border-[#EB4100]/30 uppercase tracking-wide">
+                        Popular
                       </span>
                     )}
                   </div>
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-white/10 text-[#EFEFEF]/50 group-hover:text-[#EB4100] group-hover:border-[#EB4100]/50 transition-colors">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded border border-white/10 text-[#EFEFEF]/50 opacity-100 md:opacity-0 md:group-hover:opacity-100 group-hover:text-[#EB4100] group-hover:border-[#EB4100]/50 transition-opacity">
                     <ExternalLink size={12} />
                   </span>
                 </div>
