@@ -5,6 +5,7 @@ import { journeyItems, type JourneyItem } from "@/data/journey";
 
 export function JourneySection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(true);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const total = journeyItems.length;
 
@@ -16,19 +17,26 @@ export function JourneySection() {
   }, [total]);
 
   useEffect(() => {
+    if (!autoPlay) {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
+      return;
+    }
     startTimer();
     return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+      }
     };
-  }, [startTimer]);
+  }, [autoPlay, startTimer]);
 
-  const handleTabClick = useCallback(
-    (index: number) => {
-      setActiveIndex(index);
-      startTimer();
-    },
-    [startTimer]
-  );
+  const handleTabClick = useCallback((index: number) => {
+    setActiveIndex(index);
+    setAutoPlay(false);
+  }, []);
 
   const item = journeyItems[activeIndex];
 
