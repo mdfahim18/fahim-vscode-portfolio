@@ -15,6 +15,7 @@ import { AIAssistantPanel } from "@/components/ai-panel";
 import { useUIStore, type SidebarView } from "@/store/ui-store";
 import { useThemeStore } from "@/store/theme-store";
 import { NormalNavbar } from "@/components/normal-navbar";
+import { HeroSection } from "@/components/hero-section";
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -64,23 +65,9 @@ export default function VSCodePage() {
 
   if (viewMode !== "ide") {
     return (
-      <div className="min-h-screen w-full bg-[#0a0a0a] p-4 sm:p-6 md:p-8 pt-14 sm:pt-16 md:pt-16">
+      <div className="min-h-screen w-full bg-[#030303]">
         <NormalNavbar />
-        <div className="max-w-md w-full mx-auto text-center space-y-6 mt-6 sm:mt-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white">
-            Fahim Portfolio
-          </h1>
-          <p className="text-gray-400 text-sm sm:text-base">
-            Click below to open the IDE-style portfolio.
-          </p>
-          <button
-            type="button"
-            onClick={toggleViewMode}
-            className="w-full sm:w-auto min-h-[44px] px-6 py-3 bg-[#007acc] hover:bg-[#005a9e] text-white rounded-md font-medium transition-colors"
-          >
-            Open IDE
-          </button>
-        </div>
+        <HeroSection />
       </div>
     );
   }
