@@ -201,3 +201,7 @@ body {
   border: 1px solid #eb4100 !important; /* accent active match border */
   border-radius: 2px;
 }
+
+html {
+  scroll-behavior: smooth;
+}

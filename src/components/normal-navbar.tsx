@@ -5,12 +5,12 @@ import { Menu, X, Code2 } from "lucide-react";
 import { useUIStore } from "@/store/ui-store";
 
 const navLinks = [
-  { href: "#", label: "Home" },
-  { href: "#", label: "Journey" },
-  { href: "#", label: "GitHub" },
-  { href: "#", label: "Projects" },
-  { href: "#", label: "Stack" },
-  { href: "#", label: "Contact" },
+  { href: "#home", label: "Home" },
+  { href: "#journey", label: "Journey" },
+  { href: "#github", label: "GitHub" },
+  { href: "#projects", label: "Projects" },
+  { href: "#stack", label: "Stack" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export function NormalNavbar() {
@@ -37,6 +37,7 @@ export function NormalNavbar() {
             <a
               key={link.label}
               href={link.href}
+              onClick={() => setIsMenuOpen(false)}
               className="text-[#EFEFEF] hover:text-[#EB4100] transition-colors"
             >
               {link.label}
@@ -57,6 +58,10 @@ export function NormalNavbar() {
           </button>
           <button
             type="button"
+            onClick={() => {
+              setIsMenuOpen(false);
+              window.location.hash = "#contact";
+            }}
             className="px-4 py-2 text-xs sm:text-sm font-medium text-[#030303] bg-[#EB4100] hover:bg-[#c73700] rounded-md transition-colors"
           >
             Get in Touch
@@ -96,6 +101,9 @@ export function NormalNavbar() {
                 <a
                   key={link.label}
                   href={link.href}
+                  onClick={() => {
+                    setIsMenuOpen(false);
+                  }}
                   className="text-[#EFEFEF] hover:text-[#EB4100] transition-colors"
                 >
                   {link.label}
@@ -112,6 +120,10 @@ export function NormalNavbar() {
               </button>
               <button
                 type="button"
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  window.location.hash = "#contact";
+                }}
                 className="px-4 py-2 text-sm font-medium text-[#030303] bg-[#EB4100] hover:bg-[#c73700] rounded-md transition-colors w-full"
               >
                 Get in Touch

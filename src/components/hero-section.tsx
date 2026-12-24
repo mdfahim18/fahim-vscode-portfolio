@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="bg-[#030303] relative min-h-[600px] pt-24 sm:pt-28 lg:pt-32 pb-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section id="home" className="scroll-mt-20 bg-[#030303] relative min-h-[600px] pt-24 sm:pt-28 lg:pt-32 pb-16 sm:py-20 lg:py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 position-relative z-10">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           {/* Left column */}
