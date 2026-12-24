@@ -33,7 +33,7 @@ export function JourneySection() {
   const item = journeyItems[activeIndex];
 
   const tabClass = (index: number) =>
-    `flex flex-col gap-1 px-4 py-3 rounded-lg border transition-all duration-200 ${
+    `flex flex-col gap-1 px-4 py-3 rounded-lg border cursor-pointer transition-all duration-200 ${
       activeIndex === index
         ? "border-[#EB4100] bg-[#EB4100]/10 text-[#EFEFEF]"
         : "border-white/5 text-[#EFEFEF]/50 hover:border-[#EB4100]/40 hover:text-[#EFEFEF]"
@@ -115,7 +115,7 @@ export function JourneySection() {
                   type="button"
                   onClick={() => handleTabClick(index)}
                   aria-selected={activeIndex === index}
-                  className={`flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-lg border transition-all duration-200 ${
+                  className={`flex items-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-lg border cursor-pointer transition-all duration-200 ${
                     activeIndex === index
                       ? "border-[#EB4100] bg-[#EB4100]/10 text-[#EFEFEF]"
                       : "border-white/5 text-[#EFEFEF]/50 hover:border-[#EB4100]/40 hover:text-[#EFEFEF]"
