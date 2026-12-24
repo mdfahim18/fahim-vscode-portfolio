@@ -1,66 +1,8 @@
-"use client";
-
-import { useState } from "react";
 import Image from "next/image";
-import {
-  showcaseFilters,
-  showcaseProjects,
-  type ShowcaseProject,
-} from "@/data/showcase-projects";
-
-function Cover({ project }: { project: ShowcaseProject }) {
-  const [failed, setFailed] = useState(false);
-
-  return (
-    <div className="relative h-56 sm:h-64 lg:h-72 overflow-hidden bg-gradient-to-br from-[#141414] via-[#0a0a0a] to-[#160c06]">
-      {/* Fallback wordmark (shown when the cover image is missing/fails) */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <span className="text-3xl sm:text-4xl font-bold uppercase tracking-widest text-white/10 select-none">
-          {project.name}
-        </span>
-      </div>
-
-      {!failed && (
-        <Image
-          src={project.coverImage}
-          alt={`${project.name} cover`}
-          fill
-          unoptimized
-          onError={() => setFailed(true)}
-          className="object-cover opacity-90"
-        />
-      )}
-
-      {/* Scanline + gradient overlay */}
-      <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_4px)] pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-90 pointer-events-none" />
-
-      {/* Badge (top-left) */}
-      {project.badge && (
-        <div className="absolute top-4 left-4 flex items-center gap-1.5 rounded border border-[#EB4100]/60 bg-[#030303]/80 px-2.5 py-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#EB4100]" />
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#EB4100]">
-            {project.badge}
-          </span>
-        </div>
-      )}
-
-      {/* Category (bottom-left) */}
-      <div className="absolute bottom-4 left-4 text-[10px] font-medium uppercase tracking-widest text-[#EB4100]">
-        {project.category}
-      </div>
-    </div>
-  );
-}
+import { ExternalLink, ArrowUpRight } from "lucide-react";
+import { showcaseProjects } from "@/data/showcase-projects";
 
 export function ShowcaseProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState(showcaseFilters[0]);
-
-  const filteredProjects =
-    activeFilter === "ALL"
-      ? showcaseProjects
-      : showcaseProjects.filter((p) => p.category === activeFilter);
-
   return (
     <section
       id="projects"
@@ -84,65 +26,56 @@ export function ShowcaseProjectsSection() {
           </p>
         </div>
 
-        {/* Filter bar */}
-        <div className="mt-8 flex items-center justify-between gap-4 flex-wrap">
-          <div className="flex items-center gap-2 flex-wrap">
-            {showcaseFilters.map((filter) => {
-              const isActive = filter === activeFilter;
-              return (
-                <button
-                  key={filter}
-                  type="button"
-                  onClick={() => setActiveFilter(filter)}
-                  className={`px-3.5 py-2 rounded-md text-[11px] sm:text-xs font-medium uppercase tracking-wider cursor-pointer transition-colors ${
-                    isActive
-                      ? "bg-[#EB4100] text-[#030303] font-semibold"
-                      : "bg-transparent border border-white/10 text-[#EFEFEF]/60 hover:text-[#EFEFEF] hover:border-[#EB4100]/40"
-                  }`}
-                >
-                  {filter}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wider text-[#EFEFEF]/50">
-            <span className="h-2 w-2 bg-[#EB4100]" />
-            {filteredProjects.length} PROJECTS
-          </div>
-        </div>
-
         {/* Cards grid */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {filteredProjects.map((p) => (
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+          {showcaseProjects.map((p) => (
             <a
               key={p.id}
               href={p.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-2xl border border-white/10 bg-[#080808] overflow-hidden hover:border-[#EB4100]/60 hover:shadow-[0_0_28px_rgba(235,65,0,0.10)] transition-all duration-300 cursor-pointer"
+              className="group block rounded-2xl border border-white/10 bg-[#080808] overflow-hidden hover:border-[#EB4100]/60 transition-all duration-300 cursor-pointer"
             >
-              <Cover project={p} />
+              {/* Image area */}
+              <div className="relative h-48 sm:h-56 lg:h-60 w-full overflow-hidden bg-[#0a0a0a]">
+                <Image
+                  src={p.image}
+                  alt={p.name}
+                  fill
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent pointer-events-none" />
 
+                {/* Top-right arrow icon (hover on desktop, always on mobile) */}
+                <span className="absolute top-3 right-3 flex items-center justify-center rounded-md border border-white/10 bg-black/40 backdrop-blur-sm p-1.5 text-[#EFEFEF]/70 opacity-100 md:opacity-0 md:group-hover:opacity-100 group-hover:text-[#EB4100] group-hover:border-[#EB4100]/50 transition-all duration-300">
+                  <ExternalLink size={14} />
+                </span>
+              </div>
+
+              {/* Body */}
               <div className="p-5 sm:p-6">
-                <h3 className="text-lg sm:text-xl font-bold text-[#EFEFEF]">
+                <h3 className="text-lg sm:text-xl font-bold text-[#EFEFEF] group-hover:text-[#EB4100] transition-colors">
                   {p.name}
                 </h3>
-                <p className="mt-2 text-sm text-[#EFEFEF]/60 leading-relaxed line-clamp-2">
+                <p className="mt-2 text-sm text-[#EFEFEF]/60 leading-relaxed line-clamp-3">
                   {p.description}
                 </p>
 
-                <div className="mt-5 pt-4 border-t border-white/5 grid grid-cols-3 gap-3">
-                  {p.metrics.map((metric) => (
-                    <div key={metric.label}>
-                      <div className="text-base sm:text-lg font-bold text-[#EB4100]">
-                        {metric.value}
-                      </div>
-                      <div className="mt-0.5 text-[9px] sm:text-[10px] uppercase tracking-wider text-[#EFEFEF]/50">
-                        {metric.label}
-                      </div>
-                    </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {p.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-[#EB4100]/10 text-[#EB4100]/90 border border-[#EB4100]/20"
+                    >
+                      {tech}
+                    </span>
                   ))}
+                </div>
+
+                <div className="mt-4 flex items-center gap-1 text-xs font-medium text-[#EB4100] opacity-80 group-hover:opacity-100">
+                  View Live
+                  <ArrowUpRight size={14} />
                 </div>
               </div>
             </a>
