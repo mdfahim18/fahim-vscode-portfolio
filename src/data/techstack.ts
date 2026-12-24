@@ -57,7 +57,6 @@ export const techCategories: TechCategory[] = [
       { name: "SQL", icon: "Database", color: "#EFEFEF", lib: "lucide" },
       { name: "PostgreSQL", icon: "SiPostgresql", color: "#4169E1", lib: "si" },
       { name: "Drizzle ORM", icon: "SiDrizzle", color: "#C5F74F", lib: "si" },
-      { name: "Prisma", icon: "SiPrisma", color: "#EFEFEF", lib: "si" },
       { name: "MongoDB", icon: "SiMongodb", color: "#47A248", lib: "si" },
       { name: "Mongoose", icon: "SiMongoose", color: "#E11D48", lib: "si" },
       { name: "Redis", icon: "SiRedis", color: "#FF4438", lib: "si" },
@@ -123,19 +122,6 @@ export const techCategories: TechCategory[] = [
         lib: "lucide",
       },
       { name: "Embeddings", icon: "Binary", color: "#EFEFEF", lib: "lucide" },
-      {
-        name: "Gemini API",
-        icon: "SiGooglegemini",
-        color: "#8E75B2",
-        lib: "si",
-      },
-      {
-        name: "Ollama",
-        icon: "SiOllama",
-        color: "#EFEFEF",
-        lib: "si",
-        status: "learning",
-      },
     ],
   },
   {
