@@ -43,7 +43,6 @@ export const techCategories: TechCategory[] = [
       { name: "Express.js", icon: "SiExpress", color: "#EFEFEF", lib: "si" },
       { name: "Nest.js", icon: "SiNestjs", color: "#E0234E", lib: "si" },
       { name: "PHP", icon: "SiPhp", color: "#777BB4", lib: "si" },
-      { name: "Laravel", icon: "SiLaravel", color: "#FF2D20", lib: "si" },
       { name: "REST API", icon: "Webhook", color: "#EFEFEF", lib: "lucide" },
       { name: "OOP", icon: "Boxes", color: "#EFEFEF", lib: "lucide" },
       { name: "Auth", icon: "KeyRound", color: "#EFEFEF", lib: "lucide" },
