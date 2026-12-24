@@ -33,7 +33,7 @@ export function GithubSection() {
   return (
     <section
       id="github"
-      className="scroll-mt-20 bg-[#030303] relative py-16 sm:py-20 lg:py-24"
+      className="scroll-mt-8 bg-[#030303] relative py-16 sm:py-20 lg:py-24"
     >
       <style
         dangerouslySetInnerHTML={{

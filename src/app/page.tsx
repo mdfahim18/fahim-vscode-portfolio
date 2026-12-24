@@ -72,9 +72,9 @@ export default function VSCodePage() {
         <HeroSection />
         <JourneySection />
         <GithubSection />
-        <section id="projects" className="scroll-mt-20 py-24" />
-        <section id="stack" className="scroll-mt-20 py-24" />
-        <section id="contact" className="scroll-mt-20 py-24" />
+        <section id="projects" className="scroll-mt-8 py-24" />
+        <section id="stack" className="scroll-mt-8 py-24" />
+        <section id="contact" className="scroll-mt-8 py-24" />
       </div>
     );
   }

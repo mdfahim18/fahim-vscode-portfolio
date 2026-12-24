@@ -40,7 +40,7 @@ export function JourneySection() {
     }`;
 
   return (
-    <section id="journey" className="scroll-mt-20 bg-[#030303] relative py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section id="journey" className="scroll-mt-8 bg-[#030303] relative py-16 sm:py-20 lg:py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 position-relative z-10">
         <div className="space-y-10">
           <div className="space-y-2">
