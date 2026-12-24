@@ -22,10 +22,10 @@ export function NormalNavbar() {
     <nav
       className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm border-b border-white/5 h-16"
     >
-      <div className="flex items-center justify-between px-4 sm:px-6 lg:px-8 h-full">
+      <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         {/* Brand */}
         <div className="flex items-center gap-2 flex-col items-center">
-          <span className="text-base font-sans font-bold text-[#EB4100] tracking-tight">
+          <span className="text-lg sm:text-xl font-sans font-bold text-[#EB4100] tracking-tight">
             MF
           </span>
           <div className="h-[6px] w-[6px] rounded-full bg-[#EB4100]" />
