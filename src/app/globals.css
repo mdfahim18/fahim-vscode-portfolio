@@ -206,12 +206,14 @@ html {
   scroll-behavior: smooth;
 }
 
-@keyframes radarSweep {
+@keyframes radarSpin {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
-@keyframes radarPulse {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
+@keyframes radarNodePulse {
+  0%   { opacity: 0.15; transform: scale(0.8); }
+  10%  { opacity: 1;    transform: scale(1.25); }
+  25%  { opacity: 0.25; transform: scale(0.95); }
+  100% { opacity: 0.15; transform: scale(0.8); }
 }

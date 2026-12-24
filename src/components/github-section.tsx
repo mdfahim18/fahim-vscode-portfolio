@@ -27,6 +27,22 @@ export function GithubSection() {
       id="github"
       className="scroll-mt-20 bg-[#030303] relative py-16 sm:py-20 lg:py-24"
     >
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
+            @keyframes radarSpin {
+              from { transform: rotate(0deg); }
+              to { transform: rotate(360deg); }
+            }
+            @keyframes radarNodePulse {
+              0%   { opacity: 0.25; transform: scale(0.9);  box-shadow: 0 0 0px rgba(74,222,128,0); }
+              8%   { opacity: 1;    transform: scale(1.35); box-shadow: 0 0 14px 3px rgba(74,222,128,0.85); }
+              22%  { opacity: 0.35; transform: scale(1);    box-shadow: 0 0 4px rgba(74,222,128,0.25); }
+              100% { opacity: 0.25; transform: scale(0.9);  box-shadow: 0 0 0px rgba(74,222,128,0); }
+            }
+          `,
+        }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 position-relative z-10">
         <div className="space-y-10">
           <div className="space-y-2">
@@ -90,10 +106,10 @@ export function GithubSection() {
             </div>
 
             {/* Right: Radar scan card */}
-            <div className="rounded-xl border border-white/10 bg-[#030303] p-5 sm:p-6 shadow-sm shadow-black/20 flex flex-col">
-              {/* Header row */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-4">
+            <div className="rounded-2xl border border-[#22c55e]/25 bg-[#020d06] p-5 sm:p-6 shadow-sm shadow-black/40 flex flex-col">
+              {/* Header bar */}
+              <div className="flex items-center justify-between mb-4 font-mono">
+                <div className="flex items-center gap-3">
                   <div className="flex gap-1">
                     <div className="h-2 w-2 rounded-full bg-red-500" />
                     <div className="h-2 w-2 rounded-full bg-yellow-500" />
@@ -103,94 +119,115 @@ export function GithubSection() {
                     radar.scan
                   </span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <div className="h-2 w-2 rounded-full bg-[#22c55e]" />
+                <div className="flex items-center gap-2">
                   <span className="text-[10px] font-medium text-[#EFEFEF]/40 uppercase tracking-widest">
                     5 nodes
                   </span>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-medium text-[#030303] bg-[#22c55e]">
+                  <span className="flex items-center gap-1 text-[10px] font-medium text-[#22c55e] uppercase tracking-widest">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />
                     SCAN
                   </span>
                 </div>
               </div>
 
-              {/* Radar visual */}
+              {/* Radar stage */}
               <div className="flex-1 relative flex items-center justify-center">
-                <div className="relative w-full max-w-[240px] max-h-[240px] shrink-0 aspect-[1]">
-                  {/* Radial fade */}
-                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,_rgba(34,197,94,0.10)_0%_,rgba(34,197,94,0.02)_40%_,transparent_70%)]" />
+                <div className="relative w-full max-w-[240px] aspect-square">
+                  {/* Faint radial green glow */}
+                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,_rgba(34,197,94,0.12)_0%_,rgba(34,197,94,0.03)_45%_,transparent_70%)]" />
 
-                  {/* Concentric rings */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-full h-full rounded-full border-[#22c55e]/15 border-2" />
-                    <div className="w-[75%] h-[75%] rounded-full border-[#22c55e]/10" />
-                    <div className="w-[50%] h-[50%] rounded-full border-[#22c55e]/10" />
-                    <div className="w-[25%] h-[25%] rounded-full border-[#22c55e]/5" />
-                  </div>
+                  {/* 4 concentric rings */}
+                  <div className="absolute inset-0 rounded-full border border-[#22c55e]/20" />
+                  <div className="absolute inset-[12.5%] rounded-full border border-[#22c55e]/20" />
+                  <div className="absolute inset-[25%] rounded-full border border-[#22c55e]/20" />
+                  <div className="absolute inset-[37.5%] rounded-full border border-[#22c55e]/20" />
 
                   {/* Crosshair */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-px h-full bg-[#22c55e]/20" />
-                    <div className="h-px w-full bg-[#22c55e]/20" />
-                  </div>
+                  <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#22c55e]/15" />
+                  <div className="absolute top-1/2 left-0 h-px w-full -translate-y-1/2 bg-[#22c55e]/15" />
 
-                  {/* Rotating sweep wedge */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div
-                      className="w-full h-full rounded-full"
-                      style={{
-                        background:
-                          'conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(34,197,94,0.35) 40deg, transparent 90deg)',
-                        animation: 'spin 4s linear infinite',
-                      }}
-                    />
-                  </div>
-
-                  {/* Center dot */}
+                  {/* Rotating sweep (bright leading edge + fading trail) */}
                   <div
-                    className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#22c55e]"
+                    className="absolute inset-0 rounded-full"
                     style={{
-                      boxShadow: '0 0 10px rgba(34,197,94,0.8)',
+                      background:
+                        'conic-gradient(from 0deg at 50% 50%, rgba(34,197,94,0) 0deg, rgba(34,197,94,0.04) 280deg, rgba(34,197,94,0.35) 348deg, rgba(74,222,128,0.9) 360deg)',
+                      animation: 'radarSpin 4s linear infinite',
+                      transformOrigin: 'center',
                     }}
                   />
 
-                  {/* 5 pulsing nodes */}
-                  <div className="absolute inset-0 flex items-center justify-center">
+                  {/* Center glowing core */}
+                  <div
+                    className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#4ade80]"
+                    style={{ boxShadow: '0 0 12px 2px rgba(74,222,128,0.8)' }}
+                  />
+
+                  {/* 5 radar nodes — wrapper positions, inner dot pulses */}
+                  <div
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: "77%", top: "22%" }}
+                  >
                     <div
-                      className="absolute top-[20%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-[#22c55e]"
+                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
                       style={{
-                        animation: 'radarPulse 2s ease-in-out infinite',
-                        animationDelay: '0s',
+                        animation: "radarNodePulse 4s linear infinite",
+                        animationDelay: "-0.49s",
                       }}
                     />
+                  </div>
+                  <div
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: "84%", top: "62%" }}
+                  >
                     <div
-                      className="absolute top-[30%] right-[20%] -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#22c55e]"
+                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
                       style={{
-                        animation: 'radarPulse 2s ease-in-out infinite',
-                        animationDelay: '0.8s',
+                        animation: "radarNodePulse 4s linear infinite",
+                        animationDelay: "-1.22s",
                       }}
                     />
+                  </div>
+                  <div
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: "72%", top: "78%" }}
+                  >
                     <div
-                      className="absolute bottom-[30%] right-[30%] -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#EB4100]"
+                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
                       style={{
-                        animation: 'radarPulse 2s ease-in-out infinite',
-                        animationDelay: '1.6s',
+                        animation: "radarNodePulse 4s linear infinite",
+                        animationDelay: "-1.58s",
                       }}
                     />
+                  </div>
+                  <div
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: "24%", top: "72%" }}
+                  >
                     <div
-                      className="absolute bottom-[20%] left-[30%] -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#22c55e]"
+                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
                       style={{
-                        animation: 'radarPulse 2s ease-in-out infinite',
-                        animationDelay: '2.4s',
+                        animation: "radarNodePulse 4s linear infinite",
+                        animationDelay: "-2.56s",
                       }}
                     />
+                  </div>
+                  <div
+                    className="absolute -translate-x-1/2 -translate-y-1/2"
+                    style={{ left: "18%", top: "35%" }}
+                  >
                     <div
-                      className="absolute top-[50%] left-[80%] -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#22c55e]"
+                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
                       style={{
-                        animation: 'radarPulse 2s ease-in-out infinite',
-                        animationDelay: '3.2s',
+                        animation: "radarNodePulse 4s linear infinite",
+                        animationDelay: "-3.28s",
                       }}
                     />
+                  </div>
+
+                  {/* Bottom micro-label */}
+                  <div className="hidden sm:block absolute bottom-2 left-0 right-0 text-center text-[8px] tracking-[0.2em] uppercase text-[#22c55e]/30 font-mono pointer-events-none">
+                    SIZE • STABLE • HOVER TO INSPECT
                   </div>
                 </div>
               </div>
