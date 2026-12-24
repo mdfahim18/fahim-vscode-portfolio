@@ -13,7 +13,7 @@ export function HeroSection() {
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#EB4100]" />
               <span className="text-xs font-sans font-medium text-[#EB4100] tracking-wider border border-[#EB4100]/30 px-2 py-0.5 rounded">
-                FULL STACK DEVELOPER
+                SOFTWARE ENGINEER
               </span>
             </div>
 
@@ -43,15 +43,15 @@ export function HeroSection() {
 
             <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
               <div className="text-center">
-                <span className="block text-2xl font-bold text-[#EFEFEF]">37+</span>
+                <span className="block text-2xl font-bold text-[#EFEFEF]">74</span>
                 <span className="text-xs text-[#EFEFEF]/40">Repositories</span>
               </div>
               <div className="text-center">
-                <span className="block text-2xl font-bold text-[#EFEFEF]">525+</span>
+                <span className="block text-2xl font-bold text-[#EFEFEF]">2</span>
                 <span className="text-xs text-[#EFEFEF]/40">GitHub Stars</span>
               </div>
               <div className="text-center">
-                <span className="block text-2xl font-bold text-[#EFEFEF]">4+</span>
+                <span className="block text-2xl font-bold text-[#EFEFEF]">3</span>
                 <span className="text-xs text-[#EFEFEF]/40">Years Experience</span>
               </div>
             </div>

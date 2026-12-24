@@ -24,11 +24,11 @@ export function NormalNavbar() {
     >
       <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         {/* Brand */}
-        <div className="flex items-center gap-2 flex-col items-center">
+        <div className="flex items-baseline gap-1">
           <span className="text-lg sm:text-xl font-sans font-bold text-[#EB4100] tracking-tight">
             MF
           </span>
-          <div className="h-[6px] w-[6px] rounded-full bg-[#EB4100]" />
+          <div className="h-2 w-2 rounded-full bg-[#EB4100] translate-y-[1px]" />
         </div>
 
         {/* Desktop: text-only nav links */}
