@@ -1,8 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink, ArrowUpRight } from "lucide-react";
+import {
+  ExternalLink,
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { showcaseProjects } from "@/data/showcase-projects";
 
+const ITEMS_PER_PAGE = 4;
+
 export function ShowcaseProjectsSection() {
+  const [page, setPage] = useState(1);
+  const totalPages = Math.ceil(showcaseProjects.length / ITEMS_PER_PAGE);
+  const start = (page - 1) * ITEMS_PER_PAGE;
+  const visibleProjects = showcaseProjects.slice(start, start + ITEMS_PER_PAGE);
   return (
     <section
       id="projects"
@@ -28,7 +42,7 @@ export function ShowcaseProjectsSection() {
 
         {/* Cards grid */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {showcaseProjects.map((p) => (
+          {visibleProjects.map((p) => (
             <a
               key={p.id}
               href={p.url}
@@ -81,6 +95,50 @@ export function ShowcaseProjectsSection() {
             </a>
           ))}
         </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="mt-10 flex items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              disabled={page === 1}
+              aria-label="Previous page"
+              className="w-9 h-9 rounded-md flex items-center justify-center border border-white/10 bg-white/5 text-[#EFEFEF]/60 hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <ChevronLeft size={16} />
+            </button>
+
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (pageNumber) => (
+                <button
+                  key={pageNumber}
+                  type="button"
+                  onClick={() => setPage(pageNumber)}
+                  aria-label={`Go to page ${pageNumber}`}
+                  aria-current={page === pageNumber ? "page" : undefined}
+                  className={`w-9 h-9 rounded-md flex items-center justify-center border border-white/10 text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                    page === pageNumber
+                      ? "bg-[#EB4100] text-black font-bold"
+                      : "bg-white/5 text-[#EFEFEF]/60 hover:bg-white/10"
+                  }`}
+                >
+                  {pageNumber}
+                </button>
+              )
+            )}
+
+            <button
+              type="button"
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              disabled={page === totalPages}
+              aria-label="Next page"
+              className="w-9 h-9 rounded-md flex items-center justify-center border border-white/10 bg-white/5 text-[#EFEFEF]/60 hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
