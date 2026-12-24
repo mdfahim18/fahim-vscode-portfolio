@@ -45,10 +45,10 @@ export function JourneySection() {
         <div className="space-y-10">
           <div className="space-y-2">
             <span className="text-xs font-sans font-medium text-[#EB4100] tracking-wider uppercase">
-              Trajectory
+              Experience
             </span>
             <h2 className="text-3xl sm:text-4xl font-sans font-bold text-white leading-tight">
-              Professional <span className="text-[#EB4100]">Journey</span>
+              My <span className="text-[#EB4100]">Journey</span>
             </h2>
           </div>
 
