@@ -147,7 +147,7 @@ body {
   font-family: "Cascadia Code", "Fira Code", "Consolas", "Monaco", monospace;
   margin: 0;
   height: 100vh;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 /* Scrollbar */
@@ -204,4 +204,14 @@ body {
 
 html {
   scroll-behavior: smooth;
+}
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radarPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
 }
