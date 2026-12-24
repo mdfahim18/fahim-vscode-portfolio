@@ -96,8 +96,8 @@ export function GithubSection() {
               <div className="space-y-3">
                 {githubLanguages.map((lang) => (
                   <div key={lang.name} className="flex items-center gap-3">
-                    <div className="h-2 w-2 rounded-full bg-[#EB4100]" />
-                    <span className="text-sm text-[#EFEFEF] font-sans w-12 shrink-0">
+                    <div className="h-2 w-2 shrink-0 rounded-full bg-[#EB4100]" />
+                    <span className="text-sm text-[#EFEFEF] font-sans w-24 shrink-0">
                       {lang.name}
                     </span>
                     <div className="flex-1 h-1.5 bg-[#EFEFEF]/10 rounded-full overflow-hidden">
