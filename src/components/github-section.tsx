@@ -21,6 +21,14 @@ const statCards = [
   },
 ];
 
+const radarNodes = [
+  { angle: 35, radius: 0.58 },
+  { angle: 118, radius: 0.42 },
+  { angle: 192, radius: 0.55 },
+  { angle: 256, radius: 0.38 },
+  { angle: 322, radius: 0.62 },
+];
+
 export function GithubSection() {
   return (
     <section
@@ -35,10 +43,11 @@ export function GithubSection() {
               to { transform: rotate(360deg); }
             }
             @keyframes radarNodePulse {
-              0%   { opacity: 0.25; transform: scale(0.9);  box-shadow: 0 0 0px rgba(74,222,128,0); }
-              8%   { opacity: 1;    transform: scale(1.35); box-shadow: 0 0 14px 3px rgba(74,222,128,0.85); }
-              22%  { opacity: 0.35; transform: scale(1);    box-shadow: 0 0 4px rgba(74,222,128,0.25); }
-              100% { opacity: 0.25; transform: scale(0.9);  box-shadow: 0 0 0px rgba(74,222,128,0); }
+              0%   { opacity: 0; transform: scale(0.5); box-shadow: 0 0 0 rgba(74,222,128,0); }
+              2%   { opacity: 1; transform: scale(1.35); box-shadow: 0 0 14px 3px rgba(74,222,128,0.9); }
+              12%  { opacity: 1; transform: scale(1.15); box-shadow: 0 0 8px 2px rgba(74,222,128,0.6); }
+              22%  { opacity: 0; transform: scale(0.9); box-shadow: 0 0 0 rgba(74,222,128,0); }
+              100% { opacity: 0; transform: scale(0.5); box-shadow: 0 0 0 rgba(74,222,128,0); }
             }
           `,
         }}
@@ -164,66 +173,30 @@ export function GithubSection() {
                   />
 
                   {/* 5 radar nodes — wrapper positions, inner dot pulses */}
-                  <div
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: "77%", top: "22%" }}
-                  >
-                    <div
-                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
-                      style={{
-                        animation: "radarNodePulse 4s linear infinite",
-                        animationDelay: "-0.49s",
-                      }}
-                    />
-                  </div>
-                  <div
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: "84%", top: "62%" }}
-                  >
-                    <div
-                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
-                      style={{
-                        animation: "radarNodePulse 4s linear infinite",
-                        animationDelay: "-1.22s",
-                      }}
-                    />
-                  </div>
-                  <div
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: "72%", top: "78%" }}
-                  >
-                    <div
-                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
-                      style={{
-                        animation: "radarNodePulse 4s linear infinite",
-                        animationDelay: "-1.58s",
-                      }}
-                    />
-                  </div>
-                  <div
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: "24%", top: "72%" }}
-                  >
-                    <div
-                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
-                      style={{
-                        animation: "radarNodePulse 4s linear infinite",
-                        animationDelay: "-2.56s",
-                      }}
-                    />
-                  </div>
-                  <div
-                    className="absolute -translate-x-1/2 -translate-y-1/2"
-                    style={{ left: "18%", top: "35%" }}
-                  >
-                    <div
-                      className="h-2.5 w-2.5 rounded-full bg-[#4ade80]"
-                      style={{
-                        animation: "radarNodePulse 4s linear infinite",
-                        animationDelay: "-3.28s",
-                      }}
-                    />
-                  </div>
+                  {radarNodes.map((node) => {
+                    const angleRad = (node.angle * Math.PI) / 180;
+                    const left = 50 + Math.sin(angleRad) * node.radius * 50;
+                    const top = 50 - Math.cos(angleRad) * node.radius * 50;
+                    const delay = (node.angle / 360) * 4;
+
+                    return (
+                      <div
+                        key={node.angle}
+                        className="absolute -translate-x-1/2 -translate-y-1/2 pointer-events-none"
+                        style={{ left: `${left}%`, top: `${top}%` }}
+                      >
+                        <div
+                          className="w-2.5 h-2.5 rounded-full bg-[#4ade80]"
+                          style={{
+                            animation: "radarNodePulse 4s linear infinite",
+                            animationDelay: `${delay}s`,
+                            animationFillMode: "backwards",
+                            transformOrigin: "center",
+                          }}
+                        />
+                      </div>
+                    );
+                  })}
 
                   {/* Bottom micro-label */}
                   <div className="hidden sm:block absolute bottom-2 left-0 right-0 text-center text-[8px] tracking-[0.2em] uppercase text-[#22c55e]/30 font-mono pointer-events-none">
