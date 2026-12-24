@@ -20,7 +20,6 @@ export const projectFilters: string[] = [
   "TypeScript",
   "JavaScript",
   "HTML & CSS",
-  "PHP",
   "Express.js",
   "PostgreSQL",
   "Next.js",

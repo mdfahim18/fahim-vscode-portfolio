@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import {
   Search,
+  X,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -87,8 +88,21 @@ export function ProjectsSection() {
                   setSearchQuery(e.target.value);
                   setPage(1);
                 }}
-                className="w-full pl-10 pr-4 py-2.5 bg-[#0a0a0a]/60 border border-white/10 rounded-lg text-sm text-[#EFEFEF] placeholder:text-[#EFEFEF]/40 font-sans focus:outline-none focus:border-[#EB4100]/60 transition-colors"
+                className="w-full pl-10 pr-10 py-2.5 bg-[#0a0a0a]/60 border border-white/10 rounded-lg text-sm text-[#EFEFEF] placeholder:text-[#EFEFEF]/40 font-sans focus:outline-none focus:border-[#EB4100]/60 transition-colors"
               />
+              {searchQuery.trim().length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery("");
+                    setPage(1);
+                  }}
+                  aria-label="Clear search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#EFEFEF]/40 hover:text-[#EB4100] cursor-pointer transition-colors"
+                >
+                  <X size={16} />
+                </button>
+              )}
             </div>
 
             <div className="relative sm:w-44 shrink-0">
