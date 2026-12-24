@@ -43,15 +43,15 @@ export function HeroSection() {
 
             <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
               <div className="text-center">
-                <span className="block text-2xl font-bold text-[#EFEFEF]">74</span>
+                <span className="block text-2xl font-bold text-[#EFEFEF]">74+</span>
                 <span className="text-xs text-[#EFEFEF]/40">Repositories</span>
               </div>
               <div className="text-center">
-                <span className="block text-2xl font-bold text-[#EFEFEF]">2</span>
+                <span className="block text-2xl font-bold text-[#EFEFEF]">2+</span>
                 <span className="text-xs text-[#EFEFEF]/40">GitHub Stars</span>
               </div>
               <div className="text-center">
-                <span className="block text-2xl font-bold text-[#EFEFEF]">3</span>
+                <span className="block text-2xl font-bold text-[#EFEFEF]">3+</span>
                 <span className="text-xs text-[#EFEFEF]/40">Years Experience</span>
               </div>
             </div>
@@ -59,16 +59,17 @@ export function HeroSection() {
 
           {/* Right column */}
           <div className="relative flex justify-center">
-            <div className="relative inline-block">
+            <div className="relative inline-block overflow-visible">
+              <div className="absolute inset-0 rounded-2xl border border-white/5 bg-[#030303]/20 pointer-events-none -z-10 w-full h-full max-w-md" />
+              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#EB4100]/40 to-transparent blur-3xl opacity-60 pointer-events-none" />
               <Image
                 src="/my-hero-phone.png"
                 alt="Mahmudul Amin Fahim"
                 width={400}
                 height={600}
-                className="rounded-2xl shadow-2xl shadow-[#EB4100]/20 border border-white/5 object-cover w-full max-w-md"
+                className="rounded-2xl shadow-2xl shadow-[#EB4100]/20 object-cover w-full max-w-md -translate-y-2 sm:-translate-y-3 lg:-translate-y-4 z-0"
                 priority
               />
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#EB4100]/40 to-transparent blur-3xl opacity-60 pointer-events-none" />
             </div>
 
             <div className="hidden lg:block absolute bottom-8 left-1/2 -translate-x-1/2">
@@ -83,8 +84,7 @@ export function HeroSection() {
       </div>
 
       {/* Decorative orange glow behind content */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#EB4100]/10 rounded-full blur-[120px] pointer-events-none -z-10" aria-hidden="true" />
-      <div className="absolute bottom-1/6 right-1/6 w-80 h-80 bg-[#EB4100]/08 rounded-full blur-[100px] pointer-events-none -z-10" aria-hidden="true" />
+      <div className="absolute top-[12%] left-[18%] w-[700px] h-[700px] bg-[#EB4100]/12 rounded-full blur-[160px] pointer-events-none -z-10" aria-hidden="true" />
     </section>
   );
 }
