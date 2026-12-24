@@ -17,6 +17,7 @@ import { useThemeStore } from "@/store/theme-store";
 import { NormalNavbar } from "@/components/normal-navbar";
 import { HeroSection } from "@/components/hero-section";
 import { JourneySection } from "@/components/journey-section";
+import { GithubSection } from "@/components/github-section";
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -70,7 +71,7 @@ export default function VSCodePage() {
         <NormalNavbar />
         <HeroSection />
         <JourneySection />
-        <section id="github" className="scroll-mt-20" />
+        <GithubSection />
         <section id="projects" className="scroll-mt-20" />
         <section id="stack" className="scroll-mt-20" />
         <section id="contact" className="scroll-mt-20" />
