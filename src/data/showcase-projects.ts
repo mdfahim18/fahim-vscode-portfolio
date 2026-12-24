@@ -18,13 +18,13 @@ export const showcaseProjects: ShowcaseProject[] = [
     url: "https://eventhive-assignment-2.vercel.app/",
   },
   {
-    id: 2,
-    name: "Shopping Cart App",
+    id: 7,
+    name: "School Management System",
     description:
-      "E-commerce web app with category filtering, sorting, price range, and a dynamic Redux-powered cart.",
-    stack: ["Next.js", "Redux Toolkit", "Tailwind CSS"],
-    image: "/projects-image/shopping-cart.png",
-    url: "https://my-react-cart-project1.netlify.app/",
+      "Frontend app for managing school activities with NextAuth, Recharts for data visualization, and Redux Toolkit.",
+    stack: ["Next.js", "Tailwind CSS", "NextAuth", "Recharts", "Redux"],
+    image: "/projects-image/school-manage-system.png",
+    url: "https://school-management-system-gamma-two.vercel.app/",
   },
   {
     id: 3,
@@ -45,6 +45,15 @@ export const showcaseProjects: ShowcaseProject[] = [
     url: "https://shadecn-dashboard-mu.vercel.app/",
   },
   {
+    id: 2,
+    name: "Shopping Cart App",
+    description:
+      "E-commerce web app with category filtering, sorting, price range, and a dynamic Redux-powered cart.",
+    stack: ["Next.js", "Redux Toolkit", "Tailwind CSS"],
+    image: "/projects-image/shopping-cart.png",
+    url: "https://my-react-cart-project1.netlify.app/",
+  },
+  {
     id: 5,
     name: "Car Showcase",
     description:
@@ -61,15 +70,6 @@ export const showcaseProjects: ShowcaseProject[] = [
     stack: ["React", "Tailwind CSS", "Unsplash API"],
     image: "/projects-image/unsplash-image.png",
     url: "https://my-react-unsplash-image-project.netlify.app/",
-  },
-  {
-    id: 7,
-    name: "School Management System",
-    description:
-      "Frontend app for managing school activities with NextAuth, Recharts for data visualization, and Redux Toolkit.",
-    stack: ["Next.js", "Tailwind CSS", "NextAuth", "Recharts", "Redux"],
-    image: "/projects-image/school-manage-system.png",
-    url: "https://github.com/mdfahim18",
   },
   {
     id: 8,
