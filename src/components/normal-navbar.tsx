@@ -116,12 +116,27 @@ export function NormalNavbar() {
       className="fixed top-0 left-0 right-0 z-50 bg-transparent backdrop-blur-sm border-b border-white/5 h-16"
     >
       <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-        {/* Brand */}
-        <div className="flex items-baseline gap-1">
-          <span className="text-lg sm:text-xl font-[family-name:var(--font-display)] font-bold text-[#EB4100] tracking-tight">
-            MF
-          </span>
-          <div className="h-2 w-2 rounded-full bg-[#EB4100] translate-y-[1px]" />
+        {/* Brand + IDE toggle (left) */}
+        <div className="flex items-center gap-3">
+          <a
+            href="#home"
+            className="flex items-baseline gap-1 cursor-pointer select-none"
+            aria-label="Go to top / Home"
+          >
+            <span className="text-lg sm:text-xl font-[family-name:var(--font-display)] font-bold text-[#EB4100] tracking-tight">
+              MF
+            </span>
+            <div className="h-2 w-2 rounded-full bg-[#EB4100] translate-y-[1px]" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setViewMode("ide")}
+            className="flex h-8 w-8 items-center justify-center rounded text-[#EFEFEF] hover:text-[#030303] hover:bg-[#EB4100] transition-colors cursor-pointer"
+            title="Open IDE"
+            aria-label="Open IDE"
+          >
+            <Code2 size={16} />
+          </button>
         </div>
 
         {/* Desktop: text-only nav links */}
@@ -146,17 +161,8 @@ export function NormalNavbar() {
           })}
         </div>
 
-        {/* Desktop: IDE toggle + Get in Touch */}
+        {/* Desktop: Get in Touch */}
         <div className="hidden md:flex items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setViewMode("ide")}
-            className="flex h-8 w-8 items-center justify-center rounded text-[#EFEFEF] hover:text-[#030303] hover:bg-[#EB4100] transition-colors"
-            title="Open IDE"
-            aria-label="Open IDE"
-          >
-            <Code2 size={16} />
-          </button>
           <button
             type="button"
             onClick={() => {
@@ -169,7 +175,7 @@ export function NormalNavbar() {
           </button>
         </div>
 
-        {/* Mobile: hamburger + IDE toggle */}
+        {/* Mobile: hamburger */}
         <div className="md:hidden flex items-center gap-2">
           <button
             type="button"
@@ -180,15 +186,6 @@ export function NormalNavbar() {
             aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setViewMode("ide")}
-            className="flex h-8 w-8 items-center justify-center rounded text-[#EFEFEF] hover:text-[#030303] hover:bg-[#EB4100] transition-colors"
-            title="Open IDE"
-            aria-label="Open IDE"
-          >
-            <Code2 size={16} />
           </button>
         </div>
       </div>
