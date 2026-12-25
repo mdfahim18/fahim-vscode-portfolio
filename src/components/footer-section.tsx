@@ -20,7 +20,7 @@ const networkLinks = [
 
 export function FooterSection() {
   return (
-    <footer className="relative bg-[#030303] border-t border-white/10 pt-14 pb-8 sm:pt-16 sm:pb-10 overflow-hidden">
+    <footer className="relative bg-[#030303] border-t border-white/10 pt-14 pb-8 sm:pt-16 sm:pb-10 overflow-hidden font-[family-name:var(--font-display)]">
       {/* Ambient orange glow */}
       <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 bg-[#EB4100]/10 rounded-full blur-3xl" />
 
@@ -40,7 +40,7 @@ export function FooterSection() {
               </span>
               <span className="h-2 w-2 rounded-full bg-[#EB4100] translate-y-[1px]" />
             </div>
-            <p className="mt-3 text-xs sm:text-sm text-[#EFEFEF]/60 leading-relaxed max-w-xs">
+            <p className="mt-3 text-[11px] sm:text-xs text-[#EFEFEF]/60 leading-relaxed max-w-xs">
               Building production-grade full-stack web applications with
               Next.js, TypeScript, and scalable architecture.
             </p>
@@ -48,10 +48,10 @@ export function FooterSection() {
 
           {/* Navigation */}
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#EFEFEF]/80 mb-4">
+            <div className="text-[10px] sm:text-[10px] font-mono uppercase tracking-widest text-[#EFEFEF]/80 mb-4">
               Navigation
             </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#EFEFEF]/60">
+            <ul className="space-y-2.5 text-[11px] sm:text-xs text-[#EFEFEF]/60">
               {navigationLinks.map((link) => (
                 <li key={link.label}>
                   <a
@@ -68,10 +68,10 @@ export function FooterSection() {
 
           {/* Networks */}
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#EFEFEF]/80 mb-4">
+            <div className="text-[10px] sm:text-[10px] font-mono uppercase tracking-widest text-[#EFEFEF]/80 mb-4">
               Networks
             </div>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-[#EFEFEF]/60">
+            <ul className="space-y-2.5 text-[11px] sm:text-xs text-[#EFEFEF]/60">
               {networkLinks.map((link) => (
                 <li key={link.label}>
                   <a
@@ -90,15 +90,15 @@ export function FooterSection() {
 
           {/* Let's Talk */}
           <div>
-            <div className="text-[11px] font-mono uppercase tracking-widest text-[#EFEFEF]/80 mb-4">
+            <div className="text-[10px] sm:text-[10px] font-mono uppercase tracking-widest text-[#EFEFEF]/80 mb-4">
               Let&apos;s Talk
             </div>
-            <p className="text-xs sm:text-sm text-[#EFEFEF]/60 mb-4">
+            <p className="text-[11px] sm:text-xs text-[#EFEFEF]/60 mb-4">
               Ready to bring your ideas to life?
             </p>
             <a
               href="mailto:mahmudulaminfahim@gmail.com"
-              className="block w-full max-w-[220px] text-center rounded-md bg-[#EB4100] hover:bg-[#c73700] text-black font-semibold text-xs sm:text-sm py-3 px-4 transition-colors"
+              className="block w-full max-w-[220px] text-center rounded-md bg-[#EB4100] hover:bg-[#c73700] text-black font-semibold text-[11px] sm:text-xs py-3 px-4 transition-colors"
             >
               Get In Touch
             </a>
@@ -106,7 +106,7 @@ export function FooterSection() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#EFEFEF]/40">
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-[#EFEFEF]/40">
           <span>© 2026 Mahmudul Amin Fahim. All rights reserved.</span>
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[#22c55e]" />

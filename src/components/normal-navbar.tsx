@@ -25,14 +25,14 @@ export function NormalNavbar() {
       <div className="flex items-center justify-between max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         {/* Brand */}
         <div className="flex items-baseline gap-1">
-          <span className="text-lg sm:text-xl font-sans font-bold text-[#EB4100] tracking-tight">
+          <span className="text-lg sm:text-xl font-[family-name:var(--font-display)] font-bold text-[#EB4100] tracking-tight">
             MF
           </span>
           <div className="h-2 w-2 rounded-full bg-[#EB4100] translate-y-[1px]" />
         </div>
 
         {/* Desktop: text-only nav links */}
-        <div className="hidden md:flex items-center gap-8 text-sm font-sans font-medium">
+        <div className="hidden md:flex items-center gap-8 text-[13px] sm:text-[13px] font-[family-name:var(--font-display)] font-medium tracking-normal">
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -96,7 +96,7 @@ export function NormalNavbar() {
       {isMenuOpen && (
         <div className="md:hidden bg-[#030303] border-b border-white/5">
           <div className="px-4 pb-4 pt-2 space-y-4">
-            <div className="flex flex-col gap-3 font-sans font-medium">
+            <div className="flex flex-col gap-3 text-[13px] font-[family-name:var(--font-display)] font-medium">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
