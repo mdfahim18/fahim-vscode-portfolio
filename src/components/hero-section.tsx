@@ -33,12 +33,12 @@ export function HeroSection() {
               >
                 Contact Me <ArrowRight size={18} className="ml-1" />
               </button>
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 text-sm font-medium text-[#EFEFEF] border border-[#EFEFEF]/20 hover:border-[#EB4100]/60 hover:text-[#EB4100] rounded-md transition-colors bg-transparent"
+              <a
+                href="#journey"
+                className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 text-sm font-medium text-[#EFEFEF] border border-[#EFEFEF]/20 hover:border-[#EB4100]/60 hover:text-[#EB4100] rounded-md transition-colors bg-transparent cursor-pointer"
               >
                 Know Me Better
-              </button>
+              </a>
             </div>
 
             <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-6 pt-6 border-t border-white/5">
