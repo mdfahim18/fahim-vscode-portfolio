@@ -21,8 +21,9 @@ const sourceCodePro = Source_Code_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Fahim's VS Code Portfolio",
-  description: "Interactive developer portfolio built like VS Code",
+  title: "Mahmudul Amin Fahim — Software Engineer",
+  description:
+    "Interactive portfolio of Mahmudul Amin Fahim — full-stack developer building production-grade web apps with Next.js, TypeScript, and scalable backend systems.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

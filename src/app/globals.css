@@ -147,7 +147,7 @@ body {
   font-family: "Cascadia Code", "Fira Code", "Consolas", "Monaco", monospace;
   margin: 0;
   height: 100vh;
-  overflow: hidden;
+  overflow-y: auto;
 }
 
 /* Scrollbar */
@@ -200,4 +200,20 @@ body {
   background-color: #3a1a05 !important; /* deep orange wash for cyberpunk theme */
   border: 1px solid #eb4100 !important; /* accent active match border */
   border-radius: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes radarSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes radarNodePulse {
+  0%   { opacity: 0.15; transform: scale(0.8); }
+  10%  { opacity: 1;    transform: scale(1.25); }
+  25%  { opacity: 0.25; transform: scale(0.95); }
+  100% { opacity: 0.15; transform: scale(0.8); }
 }

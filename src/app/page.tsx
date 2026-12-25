@@ -14,6 +14,22 @@ import { TerminalPanel } from "@/components/terminal-panel";
 import { AIAssistantPanel } from "@/components/ai-panel";
 import { useUIStore, type SidebarView } from "@/store/ui-store";
 import { useThemeStore } from "@/store/theme-store";
+import { NormalNavbar } from "@/components/normal-navbar";
+import { HeroSection } from "@/components/hero-section";
+import { JourneySection } from "@/components/journey-section";
+import { GithubSection } from "@/components/github-section";
+import { ShowcaseProjectsSection } from "@/components/showcase-projects-section";
+import { TechStackSection } from "@/components/techstack-section";
+import { ContactSection } from "@/components/contact-section";
+import { FooterSection } from "@/components/footer-section";
+
+function SectionDivider() {
+  return (
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#EB4100]/40 to-transparent" />
+    </div>
+  );
+}
 
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
@@ -39,6 +55,8 @@ export default function VSCodePage() {
   const isSidebarOpen = useUIStore((s) => s.isSidebarOpen);
   const activeSidebarView = useUIStore((s) => s.activeSidebarView);
   const closeSidebar = useUIStore((s) => s.closeSidebar);
+  const viewMode = useUIStore((s) => s.viewMode);
+  const toggleViewMode = useUIStore((s) => s.toggleViewMode);
   const initTheme = useThemeStore((s) => s.initTheme);
 
   const isTablet = useMediaQuery("(min-width: 768px)");
@@ -58,6 +76,26 @@ export default function VSCodePage() {
     "w-1 bg-[#262626] hover:bg-vs-accent transition-colors cursor-col-resize";
   const vSeparator =
     "h-1 bg-[#262626] hover:bg-vs-accent transition-colors cursor-row-resize";
+
+  if (viewMode !== "ide") {
+    return (
+      <div className="min-h-screen w-full bg-[#030303]">
+        <NormalNavbar />
+        <HeroSection />
+        <SectionDivider />
+        <JourneySection />
+        <SectionDivider />
+        <GithubSection />
+        <SectionDivider />
+        <ShowcaseProjectsSection />
+        <SectionDivider />
+        <TechStackSection />
+        <SectionDivider />
+        <ContactSection />
+        <FooterSection />
+      </div>
+    );
+  }
 
   return (
     <div className="h-screen w-full overflow-hidden overflow-x-hidden flex">
