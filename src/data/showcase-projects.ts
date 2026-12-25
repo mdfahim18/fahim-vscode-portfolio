@@ -5,6 +5,11 @@ export interface ShowcaseProject {
   stack: string[];
   image: string;
   url: string;
+  githubUrl?: string;
+  year?: string;
+  role?: string;
+  features?: string[];
+  highlights?: string[];
 }
 
 export const showcaseProjects: ShowcaseProject[] = [
@@ -16,6 +21,20 @@ export const showcaseProjects: ShowcaseProject[] = [
     stack: ["Node.js", "Express.js", "TypeScript", "PostgreSQL", "Postman"],
     image: "/projects-image/event-hive.png",
     url: "https://eventhive-assignment-2.vercel.app/",
+    githubUrl: "https://github.com/mdfahim18/B8A3",
+    year: "2025",
+    role: "Backend Developer",
+    features: [
+      "Layered architecture with routes, controllers, and services",
+      "JWT authentication with role-based access control",
+      "Input validation and structured error handling",
+      "Fully documented REST API tested in Postman",
+    ],
+    highlights: [
+      "Separation of concerns for easier maintenance and extension",
+      "PostgreSQL persistence with typed query layer",
+      "Scales cleanly from prototype to production traffic",
+    ],
   },
   {
     id: 7,
@@ -25,6 +44,15 @@ export const showcaseProjects: ShowcaseProject[] = [
     stack: ["Next.js", "Tailwind CSS", "NextAuth", "Recharts", "Redux"],
     image: "/projects-image/school-manage-system.png",
     url: "https://school-management-system-gamma-two.vercel.app/",
+    githubUrl: "https://github.com/mdfahim18/SCL-MGT-SYS",
+    year: "2025",
+    role: "Frontend Developer",
+    features: [
+      "Student, teacher, and class record management",
+      "Role-based access with NextAuth sessions",
+      "Interactive charts for attendance and results",
+    ],
+    highlights: ["Built with Redux Toolkit for predictable state"],
   },
   {
     id: 3,

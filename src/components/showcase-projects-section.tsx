@@ -1,22 +1,157 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   ExternalLink,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  X,
+  Code2,
 } from "lucide-react";
-import { showcaseProjects } from "@/data/showcase-projects";
+import {
+  showcaseProjects,
+  type ShowcaseProject,
+} from "@/data/showcase-projects";
 
 const ITEMS_PER_PAGE = 4;
 
+function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: ShowcaseProject;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  const keyHighlights = [...(project.features ?? []), ...(project.highlights ?? [])];
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+      onClick={onClose}
+      role="presentation"
+    >
+      <div
+        className="relative w-full max-w-2xl lg:max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#080808] shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={project.name}
+      >
+        {/* Close button */}
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close project details"
+          className="absolute top-3 right-3 z-10 w-9 h-9 rounded-lg border border-white/10 bg-black/40 hover:border-[#EB4100]/60 flex items-center justify-center text-[#EFEFEF]/70 hover:text-[#EB4100] cursor-pointer transition-colors"
+        >
+          <X size={16} />
+        </button>
+
+        {/* Image */}
+        <div className="relative h-48 sm:h-64 w-full overflow-hidden rounded-t-2xl bg-[#0a0a0a]">
+          <Image
+            src={project.image}
+            alt={project.name}
+            fill
+            className="object-cover object-top"
+            sizes="(max-width: 1024px) 100vw, 768px"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent pointer-events-none" />
+        </div>
+
+        {/* Body */}
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h3 className="text-xl sm:text-2xl font-bold text-[#EFEFEF]">
+              {project.name}
+            </h3>
+            {(project.year || project.role) && (
+              <span className="text-xs text-[#EFEFEF]/50">
+                {[project.year, project.role].filter(Boolean).join(" · ")}
+              </span>
+            )}
+          </div>
+
+          <p className="mt-3 text-sm text-[#EFEFEF]/70 leading-relaxed">
+            {project.description}
+          </p>
+
+          {keyHighlights.length > 0 && (
+            <div className="mt-5">
+              <div className="text-xs uppercase tracking-widest text-[#EB4100]">
+                Key Highlights
+              </div>
+              <ul className="mt-2 space-y-1.5">
+                {keyHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-sm text-[#EFEFEF]/70"
+                  >
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#EB4100]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {project.stack.map((tech) => (
+              <span
+                key={tech}
+                className="text-[10px] sm:text-[11px] px-2 py-0.5 rounded bg-[#EB4100]/10 text-[#EB4100] border border-[#EB4100]/20"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-md bg-[#EB4100] hover:bg-[#c73700] text-black font-semibold px-5 py-2.5 text-sm w-full sm:w-auto transition-colors cursor-pointer"
+            >
+              View Live
+              <ExternalLink size={16} />
+            </a>
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-white/15 text-[#EFEFEF] hover:border-[#EB4100]/60 px-5 py-2.5 text-sm w-full sm:w-auto transition-colors cursor-pointer"
+              >
+                View Code
+                <Code2 size={16} />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ShowcaseProjectsSection() {
   const [page, setPage] = useState(1);
+  const [selectedProject, setSelectedProject] =
+    useState<ShowcaseProject | null>(null);
   const totalPages = Math.ceil(showcaseProjects.length / ITEMS_PER_PAGE);
   const start = (page - 1) * ITEMS_PER_PAGE;
   const visibleProjects = showcaseProjects.slice(start, start + ITEMS_PER_PAGE);
+
   return (
     <section
       id="projects"
@@ -43,11 +178,17 @@ export function ShowcaseProjectsSection() {
         {/* Cards grid */}
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {visibleProjects.map((p) => (
-            <a
+            <div
               key={p.id}
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              role="button"
+              tabIndex={0}
+              onClick={() => setSelectedProject(p)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedProject(p);
+                }
+              }}
               className="group block rounded-2xl border border-white/10 bg-[#080808] overflow-hidden hover:border-[#EB4100]/60 transition-all duration-300 cursor-pointer"
             >
               {/* Image area */}
@@ -88,11 +229,11 @@ export function ShowcaseProjectsSection() {
                 </div>
 
                 <div className="mt-4 flex items-center gap-1 text-xs font-medium text-[#EB4100] opacity-80 group-hover:opacity-100">
-                  View Live
+                  View Details
                   <ArrowUpRight size={14} />
                 </div>
               </div>
-            </a>
+            </div>
           ))}
         </div>
 
@@ -140,6 +281,14 @@ export function ShowcaseProjectsSection() {
           </div>
         )}
       </div>
+
+      {/* Project details modal */}
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }
