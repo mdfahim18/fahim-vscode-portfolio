@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, Code2 } from "lucide-react";
 import { useUIStore } from "@/store/ui-store";
 
@@ -13,10 +13,103 @@ const navLinks = [
   { href: "#contact", label: "Contact" },
 ];
 
+const SECTION_IDS = [
+  "home",
+  "journey",
+  "github",
+  "projects",
+  "stack",
+  "contact",
+] as const;
+
 export function NormalNavbar() {
   const setViewMode = useUIStore((s) => s.setViewMode);
   const toggleViewMode = useUIStore((s) => s.toggleViewMode);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("home");
+  const observerRef = useRef<IntersectionObserver | null>(null);
+
+  useEffect(() => {
+    const ratios = new Map<string, number>();
+    let scrollRaf = 0;
+
+    // Scroll fallback: section covering the 40% viewport line wins
+    const computeActive = () => {
+      scrollRaf = 0;
+      const line = window.innerHeight * 0.4;
+      let inBand = false;
+      let lastPassed = "home";
+      let bandActive = "home";
+
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= line) lastPassed = id;
+        if (rect.top <= line && rect.bottom > line) {
+          bandActive = id;
+          inBand = true;
+        }
+      });
+
+      setActiveSection(inBand ? bandActive : lastPassed);
+    };
+
+    const onScroll = () => {
+      if (!scrollRaf) scrollRaf = requestAnimationFrame(computeActive);
+    };
+
+    const attach = () => {
+      const elements: HTMLElement[] = [];
+      SECTION_IDS.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) elements.push(el);
+        else console.warn(`[navbar] section #${id} not found in DOM`);
+      });
+
+      if (elements.length > 0) {
+        observerRef.current = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              ratios.set(
+                entry.target.id,
+                entry.isIntersecting ? entry.intersectionRatio : 0
+              );
+            });
+
+            let bestId = "";
+            let bestRatio = 0;
+            ratios.forEach((ratio, id) => {
+              if (ratio > bestRatio) {
+                bestRatio = ratio;
+                bestId = id;
+              }
+            });
+
+            if (bestRatio > 0 && bestId) setActiveSection(bestId);
+          },
+          {
+            rootMargin: "-40% 0px -55% 0px",
+            threshold: [0, 0.25, 0.5, 0.75],
+          }
+        );
+        elements.forEach((el) => observerRef.current?.observe(el));
+      }
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      computeActive();
+    };
+
+    const rafId = requestAnimationFrame(attach);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observerRef.current?.disconnect();
+      observerRef.current = null;
+      window.removeEventListener("scroll", onScroll);
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+    };
+  }, []);
 
   return (
     <nav
@@ -33,16 +126,24 @@ export function NormalNavbar() {
 
         {/* Desktop: text-only nav links */}
         <div className="hidden md:flex items-center gap-8 text-[13px] sm:text-[13px] font-[family-name:var(--font-display)] font-medium tracking-normal">
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setIsMenuOpen(false)}
-              className="text-[#EFEFEF] hover:text-[#EB4100] transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = link.href.slice(1) === activeSection;
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setIsMenuOpen(false)}
+                aria-current={isActive ? "true" : undefined}
+                className={`relative transition-colors ${
+                  isActive
+                    ? "text-[#EB4100] font-semibold after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-[2px] after:bg-[#EB4100]"
+                    : "text-[#EFEFEF]/70 hover:text-[#EFEFEF]"
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
         </div>
 
         {/* Desktop: IDE toggle + Get in Touch */}
@@ -97,18 +198,26 @@ export function NormalNavbar() {
         <div className="md:hidden bg-[#030303] border-b border-white/5">
           <div className="px-4 pb-4 pt-2 space-y-4">
             <div className="flex flex-col gap-3 text-[13px] font-[family-name:var(--font-display)] font-medium">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                  }}
-                  className="text-[#EFEFEF] hover:text-[#EB4100] transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {navLinks.map((link) => {
+                const isActive = link.href.slice(1) === activeSection;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                    }}
+                    aria-current={isActive ? "true" : undefined}
+                    className={`transition-colors ${
+                      isActive
+                        ? "text-[#EB4100] font-semibold"
+                        : "text-[#EFEFEF]/70 hover:text-[#EFEFEF]"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </div>
             <div className="pt-2 border-t border-white/5 flex flex-col gap-3">
               <button
