@@ -23,6 +23,14 @@ import { TechStackSection } from "@/components/techstack-section";
 import { ContactSection } from "@/components/contact-section";
 import { FooterSection } from "@/components/footer-section";
 
+function SectionDivider() {
+  return (
+    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#EB4100]/40 to-transparent" />
+    </div>
+  );
+}
+
 function useMediaQuery(query: string) {
   const [matches, setMatches] = useState(false);
   useEffect(() => {
@@ -74,10 +82,15 @@ export default function VSCodePage() {
       <div className="min-h-screen w-full bg-[#030303]">
         <NormalNavbar />
         <HeroSection />
+        <SectionDivider />
         <JourneySection />
+        <SectionDivider />
         <GithubSection />
+        <SectionDivider />
         <ShowcaseProjectsSection />
+        <SectionDivider />
         <TechStackSection />
+        <SectionDivider />
         <ContactSection />
         <FooterSection />
       </div>
