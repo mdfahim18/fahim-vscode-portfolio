@@ -80,7 +80,7 @@ export function GithubSection() {
                   </span>
                 </div>
                 <span className="text-2xl sm:text-3xl font-sans font-bold text-white leading-none">
-                  {card.value}
+                  {card.value}+
                 </span>
               </div>
             ))}
