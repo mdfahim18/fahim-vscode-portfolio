@@ -201,17 +201,33 @@ export const showcaseProjects: ShowcaseProject[] = [
   {
     id: 5,
     name: "Car Showcase",
+    year: "2025",
+    role: "Frontend Developer",
     description:
-      "A car showcase built with Next.js that fetches car data from a Rapid API and displays it in a user-friendly interface. Features include a car catalogue, search by model, custom filters (fuel type, year of production, etc.), and pagination to browse multiple pages of car listings.",
+      "A car showcase built with Next.js that fetches car data from a Rapid API and displays it in a user-friendly interface. The project includes a car catalogue, search by model, custom filters (fuel type, year of production and more) and pagination to browse multiple pages of car listings.",
+    problem:
+      "Browsing a large car catalogue can quickly become overwhelming without good filtering. This project solves that by providing a searchable, filterable and paginated car catalogue so users can quickly find the exact car they want based on model, fuel type, year and other attributes.",
+    highlights: [
+      "Car catalogue: explore a wide range of cars available in the catalogue",
+      "Search: easily search for specific car models using the search bar",
+      "Custom filters: filter cars by fuel type, year of production and more",
+      "Pagination: navigate through multiple pages of car listings",
+      "Accessible UI components powered by Headless UI",
+      "Car data fetched dynamically from Rapid API",
+      "Responsive, utility-first styling with Tailwind CSS",
+      "Clean, user-friendly interface built on Next.js",
+    ],
+    challenges: [
+      "Designing custom filters (fuel type, year, etc.) that work together smoothly with search",
+      "Integrating Rapid API data and handling loading states gracefully",
+      "Implementing pagination that stays in sync with active search and filter state",
+      "Building accessible dropdown/select components with Headless UI",
+      "Keeping the car catalogue UI responsive and readable across devices",
+    ],
     stack: ["Next.js", "Tailwind CSS", "Headless UI", "Rapid API"],
     image: "/projects-image/car-showcase.png",
     url: "https://nextjs-car-showcase1.netlify.app/",
-    features: [
-      "Car catalogue",
-      "Search by model",
-      "Custom filters (fuel type, year)",
-      "Pagination for car listings",
-    ],
+    githubUrl: "https://github.com/mdfahim18/nextjs-cars-showcase-project",
   },
   {
     id: 6,
