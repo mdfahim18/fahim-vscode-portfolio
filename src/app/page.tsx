@@ -21,6 +21,7 @@ import { GithubSection } from "@/components/github-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { ShowcaseProjectsSection } from "@/components/showcase-projects-section";
 import { TechStackSection } from "@/components/techstack-section";
+import { BlogSection } from "@/components/blog-section";
 import { ContactSection } from "@/components/contact-section";
 import { FooterSection } from "@/components/footer-section";
 
@@ -93,6 +94,8 @@ export default function VSCodePage() {
         <ShowcaseProjectsSection />
         <SectionDivider />
         <TechStackSection />
+        <SectionDivider />
+        <BlogSection />
         <SectionDivider />
         <ContactSection />
         <FooterSection />
