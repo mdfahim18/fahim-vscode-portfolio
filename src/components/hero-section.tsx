@@ -58,21 +58,35 @@ export function HeroSection() {
           </div>
 
           {/* Right column */}
-          <div className="relative flex justify-center">
-            <div className="relative inline-block overflow-visible">
-              <div className="absolute inset-0 rounded-2xl border border-white/5 bg-[#030303]/20 pointer-events-none -z-10 w-full h-full max-w-md" />
-              <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-[#EB4100]/40 to-transparent blur-3xl opacity-60 pointer-events-none" />
-              <Image
-                src="/my-hero-phone.png"
-                alt="Mahmudul Amin Fahim"
-                width={400}
-                height={600}
-                className="rounded-2xl shadow-2xl shadow-[#EB4100]/20 object-cover w-full max-w-md -translate-y-2 sm:-translate-y-3 lg:-translate-y-4 z-0"
-                priority
-              />
+          <div className="relative flex justify-center w-full">
+            <div className="relative isolate w-full max-w-md mx-auto">
+              {/* Visual stack height = photo height; box sits at the bottom, photo fills the stack */}
+              <div className="relative h-[435px] sm:h-[493px] lg:h-[540px]">
+                {/* Box = separate background layer behind the photo; top edge at ear level */}
+                <div className="absolute inset-x-0 bottom-0 h-[300px] sm:h-[340px] lg:h-[372px]">
+                  {/* Soft orange glow behind the box */}
+                  <div className="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-[#EB4100]/40 via-[#EB4100]/10 to-transparent blur-3xl opacity-60 pointer-events-none" />
+                  {/* Box background: dark subtle gradient + thin border */}
+                  <div className="absolute inset-0 rounded-2xl border border-white/10 bg-gradient-to-b from-[#0b0b0b] via-[#080808] to-[#030303] shadow-2xl shadow-black/50 pointer-events-none" />
+                </div>
+
+                {/* Cutout image: ~145% of box height, bottom-anchored; sides/bottom clipped with the box corners */}
+                <div className="absolute inset-0 z-10 [clip-path:inset(0_0_0_0_round_0_0_20px_20px)]">
+                  <Image
+                    src="/profile-cutout.png"
+                    alt="Mahmudul Amin Fahim"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 100vw, 448px"
+                    className="object-cover [object-position:82%_100%] select-none pointer-events-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.55)]"
+                  />
+                  {/* Soft bottom fade blending the cutout into the box */}
+                  <div className="absolute inset-x-0 bottom-0 h-20 sm:h-24 bg-gradient-to-t from-[#030303] via-[#030303]/80 to-transparent pointer-events-none" />
+                </div>
+              </div>
             </div>
 
-            <div className="hidden lg:block absolute bottom-8 left-1/2 -translate-x-1/2">
+            <div className="hidden lg:flex absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#030303] border border-[#EB4100]/50 text-[#EFEFEF] text-xs font-medium shadow-lg shadow-black/40">
                 START YOUR JOURNEY!
                 <span className="w-0.5 h-0.5 rounded-full bg-[#EB4100]" />
