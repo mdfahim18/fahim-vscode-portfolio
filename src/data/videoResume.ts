@@ -56,11 +56,60 @@ export const videoParts: VideoPart[] = [
     ],
   },
   {
-    id: "what-im-learning",
+    id: "3",
     number: "03",
-    title: "What I'm Learning",
-    description: "Docker, Redis, NestJS, LLMs and RAG.",
-    videoUrl: "",
+    title: "Skills & What I'm Learning",
+    description:
+      "Next.js, React, TypeScript, Node.js, Express, PostgreSQL, MongoDB — alongside Docker, Redis, NestJS, LLMs and RAG.",
+    videoUrl: "/videos/part-3.mp4",
+    bannerImage: "/video-overlays/Video-3-banner-image.png",
+    bannerTitle: "Skills & What I'm Learning",
+    bannerSubtitle:
+      "Next.js · React · TypeScript · Node.js · Express · PostgreSQL · MongoDB · Docker · Redis · NestJS · LLM · RAG",
+    overlays: [
+      {
+        image: "https://cdn.simpleicons.org/nextdotjs/EFEFEF",
+        start: 2,
+        end: 9,
+        position: { x: 14, y: 78, width: 7 },
+      },
+      {
+        image: "https://cdn.simpleicons.org/react/61DAFB",
+        start: 3,
+        end: 9,
+        position: { x: 26, y: 78, width: 7 },
+      },
+      {
+        image: "https://cdn.simpleicons.org/typescript/3178C6",
+        start: 4,
+        end: 9,
+        position: { x: 38, y: 78, width: 7 },
+      },
+      {
+        image: "https://cdn.simpleicons.org/nodedotjs/5FA04E",
+        start: 4.5,
+        end: 9,
+        position: { x: 50, y: 78, width: 7 },
+      },
+      {
+        image: "https://cdn.simpleicons.org/express/EFEFEF",
+        start: 5,
+        end: 9,
+        position: { x: 62, y: 78, width: 7 },
+      },
+      {
+        image: "https://cdn.simpleicons.org/postgresql/4169E1",
+        start: 7,
+        end: 9,
+        position: { x: 74, y: 78, width: 7 },
+      },
+      {
+        image: "https://cdn.simpleicons.org/mongodb/47A248",
+        start: 7.5,
+        end: 9,
+        position: { x: 86, y: 78, width: 7 },
+      },
+    ],
   },
   {
     id: "skills-future",

@@ -282,7 +282,7 @@ export function VideoResumeSection() {
                   key={i}
                   src={o.image}
                   alt={o.caption || "overlay"}
-                  className="pointer-events-none absolute z-10 h-auto object-contain transition-opacity duration-200"
+                  className="pointer-events-none absolute z-10 h-auto max-h-none object-contain transition-opacity duration-200"
                   style={{
                     left: `${o.position?.x ?? 50}%`,
                     top: `${o.position?.y ?? 50}%`,
