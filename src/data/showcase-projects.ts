@@ -263,17 +263,39 @@ export const showcaseProjects: ShowcaseProject[] = [
   {
     id: 8,
     name: "Anime Vault",
+    year: "2025",
+    role: "Frontend Developer",
     description:
-      "Anime Vault is a web application that lets users explore a curated collection of popular anime series. Built with Next.js server-side rendering, it shows each anime's name, genre, episode count, score, and high-quality image, with a sleek, responsive interface. Features include browsing anime on the homepage, dynamic Load More on scroll, detailed anime cards, eye-catching animations, and full responsiveness across desktop, tablet and mobile.",
-    stack: ["Next.js", "React", "Tailwind CSS", "Framer Motion", "React Intersection Observer"],
+      "Anime Vault is a web application that lets users explore a curated collection of popular anime series. Built with Next.js server-side rendering, React, Tailwind CSS, Framer Motion and React Intersection Observer, it shows each anime's name, genre, episode count, score and high-quality image in a sleek, responsive interface.",
+    problem:
+      "Browsing anime catalogues often means slow client-rendered pages and poor SEO. Anime Vault solves that by using Next.js server-side rendering for fast first contentful paint, SEO-friendly pages and better social sharing, while dynamically loading more anime as the user scrolls for an endless, smooth browsing experience.",
+    highlights: [
+      "Browse anime: explore a variety of anime series displayed on the homepage",
+      "Load More: dynamically loads additional anime series as users scroll down",
+      "Detailed information: each anime card shows name, genre, episode count and score",
+      "Eye-catching design with high-quality images and smooth animations",
+      "Fully responsive across desktop, tablet and mobile devices",
+      "Next.js server-side rendering for better performance, SEO, social sharing and accessibility",
+      "Framer Motion for smooth transitions and animations",
+      "React Intersection Observer powering the infinite Load More feature",
+      "Server-rendered content for faster Time to Interactive and improved security",
+    ],
+    challenges: [
+      "Implementing infinite Load More cleanly with React Intersection Observer",
+      "Balancing server-side rendering benefits (SEO, FCP) with client-side interactivity",
+      "Designing smooth Framer Motion animations without hurting performance",
+      "Displaying rich anime metadata (genre, episodes, score) in a responsive card grid",
+      "Keeping the masonry-like layout consistent across desktop and mobile screens",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
+      "React Intersection Observer",
+    ],
     image: "/projects-image/anime-vault.png",
     url: "https://nextjs-anime-vault.netlify.app/",
-    features: [
-      "Browse anime",
-      "Load more on scroll",
-      "Detailed anime cards",
-      "Eye-catching design",
-      "Fully responsive",
-    ],
+    githubUrl: "https://github.com/mdfahim18/anime-vault",
   },
 ];
