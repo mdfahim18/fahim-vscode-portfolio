@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { videoParts, type VideoPart } from "@/data/videoResume";
 
@@ -21,14 +21,32 @@ function getVideoSource(url: string): { type: "youtube" | "mp4"; src: string } |
 export function VideoResumeSection() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [videoEnded, setVideoEnded] = useState(false);
+  const [duration, setDuration] = useState(Infinity);
   const [videoError, setVideoError] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const activePart: VideoPart = videoParts[activeIndex];
   const source = getVideoSource(activePart.videoUrl);
+
+  const activeOverlays =
+    isPlaying && !videoEnded
+      ? (activePart.overlays ?? []).filter(
+          (o) =>
+            currentTime >= o.start &&
+            currentTime < o.end &&
+            currentTime < duration
+        )
+      : [];
 
   const selectPart = (index: number) => {
     setActiveIndex(index);
     setIsPlaying(false);
+    setCurrentTime(0);
+    setVideoEnded(false);
+    setDuration(Infinity);
     setVideoError(false);
+    videoRef.current?.pause();
   };
 
   const handleVideoError = () => {
@@ -229,10 +247,19 @@ export function VideoResumeSection() {
                     <>
                       <video
                         key={source.src}
+                        ref={videoRef}
                         src={activePart.videoUrl}
                         controls
                         autoPlay
                         playsInline
+                        onTimeUpdate={(e) =>
+                          setCurrentTime(e.currentTarget.currentTime)
+                        }
+                        onLoadedMetadata={(e) =>
+                          setDuration(e.currentTarget.duration)
+                        }
+                        onEnded={() => setVideoEnded(true)}
+                        onPlay={() => setVideoEnded(false)}
                         onError={handleVideoError}
                         onLoadedData={() => setVideoError(false)}
                         className="w-full h-full object-cover bg-black"
@@ -249,6 +276,21 @@ export function VideoResumeSection() {
                   )}
                 </>
               )}
+
+              {activeOverlays.map((o, i) => (
+                <img
+                  key={i}
+                  src={o.image}
+                  alt={o.caption || "overlay"}
+                  className="pointer-events-none absolute z-10 h-auto object-contain transition-opacity duration-200"
+                  style={{
+                    left: `${o.position?.x ?? 50}%`,
+                    top: `${o.position?.y ?? 50}%`,
+                    width: `${o.position?.width ?? 100}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                />
+              ))}
             </div>
 
             <div className="mt-4">

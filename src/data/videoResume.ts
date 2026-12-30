@@ -1,3 +1,11 @@
+export interface VideoOverlay {
+  image: string;
+  caption?: string;
+  start: number; // seconds
+  end: number; // seconds
+  position?: { x: number; y: number; width: number }; // center x,y and width, in % of player
+}
+
 export interface VideoPart {
   id: string;
   number: string;
@@ -7,6 +15,7 @@ export interface VideoPart {
   bannerImage?: string;
   bannerTitle?: string;
   bannerSubtitle?: string;
+  overlays?: VideoOverlay[];
 }
 
 export const videoParts: VideoPart[] = [
@@ -22,11 +31,29 @@ export const videoParts: VideoPart[] = [
       "Software Engineer & Full-Stack Developer from Sylhet, Bangladesh",
   },
   {
-    id: "what-im-doing",
+    id: "2",
     number: "02",
     title: "What I'm Doing Now",
     description: "My current role and the projects I'm building.",
-    videoUrl: "",
+    videoUrl: "/videos/part-2.mp4",
+    bannerImage: "/video-overlays/Video-2-banner-image.png",
+    bannerTitle: "What I'm Doing Now",
+    bannerSubtitle:
+      "DiviExpand · DiviAnimator (GSAP, Divi 5) · Full-Stack: REST APIs, JWT, PostgreSQL",
+    overlays: [
+      {
+        image: "/video-overlays/Video-2-image.png",
+        start: 3,
+        end: 6,
+        position: { x: 50, y: 50, width: 100 },
+      },
+      {
+        image: "/video-overlays/Video-2-Divi-Animator.png",
+        start: 8,
+        end: 9,
+        position: { x: 50, y: 50, width: 100 },
+      },
+    ],
   },
   {
     id: "what-im-learning",
