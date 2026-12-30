@@ -97,8 +97,8 @@ export function ContactSection() {
               </div>
             </div>
             <a
-              href="/Fahim_Frontend_Resume.pdf"
-              download="Fahim_Frontend_Resume.pdf"
+              href="/Fahim_Full_Stack_Resume_2026.pdf"
+              download="Fahim_Full_Stack_Resume_2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 w-full inline-flex items-center justify-center gap-2 rounded-md bg-[#EB4100] hover:bg-[#c73700] text-black font-semibold text-xs sm:text-sm py-2.5 px-4 transition-colors cursor-pointer"

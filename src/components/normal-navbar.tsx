@@ -10,6 +10,7 @@ const navLinks = [
   { href: "#github", label: "GitHub" },
   { href: "#projects", label: "Projects" },
   { href: "#stack", label: "Stack" },
+  { href: "#blog", label: "Blog" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -19,6 +20,7 @@ const SECTION_IDS = [
   "github",
   "projects",
   "stack",
+  "blog",
   "contact",
 ] as const;
 

@@ -71,20 +71,30 @@ function ProjectModal({
 
         {/* Body */}
         <div className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h3 className="text-xl sm:text-2xl font-bold text-[#EFEFEF]">
-              {project.name}
-            </h3>
-            {(project.year || project.role) && (
-              <span className="text-xs text-[#EFEFEF]/50">
-                {[project.year, project.role].filter(Boolean).join(" · ")}
-              </span>
-            )}
-          </div>
+          {(project.year || project.role) && (
+            <div className="text-[10px] sm:text-[11px] uppercase tracking-widest text-[#EB4100]">
+              {[project.year, project.role].filter(Boolean).join(" · ")}
+            </div>
+          )}
+
+          <h3 className="mt-1 text-xl sm:text-2xl font-bold text-[#EFEFEF]">
+            {project.name}
+          </h3>
 
           <p className="mt-3 text-sm text-[#EFEFEF]/70 leading-relaxed">
             {project.description}
           </p>
+
+          {project.problem && (
+            <div className="mt-5">
+              <div className="text-xs uppercase tracking-widest text-[#EB4100]">
+                Problem
+              </div>
+              <p className="mt-2 text-sm text-[#EFEFEF]/70 leading-relaxed">
+                {project.problem}
+              </p>
+            </div>
+          )}
 
           {keyHighlights.length > 0 && (
             <div className="mt-5">
@@ -93,6 +103,25 @@ function ProjectModal({
               </div>
               <ul className="mt-2 space-y-1.5">
                 {keyHighlights.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2 text-sm text-[#EFEFEF]/70"
+                  >
+                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#EB4100]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {project.challenges && project.challenges.length > 0 && (
+            <div className="mt-5">
+              <div className="text-xs uppercase tracking-widest text-[#EB4100]">
+                Challenges
+              </div>
+              <ul className="mt-2 space-y-1.5">
+                {project.challenges.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-2 text-sm text-[#EFEFEF]/70"

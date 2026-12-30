@@ -55,7 +55,7 @@ export function ProjectsSection() {
 
   return (
     <section
-      id="projects"
+      id="repositories"
       className="scroll-mt-8 bg-[#030303] relative py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,13 +63,13 @@ export function ProjectsSection() {
           {/* Heading */}
           <div className="space-y-2">
             <span className="text-xs font-sans font-medium text-[#EB4100] tracking-wider uppercase">
-              Projects
+              Github Repos
             </span>
             <h2 className="text-3xl sm:text-4xl font-sans font-bold text-white leading-tight">
-              Featured <span className="text-[#EB4100]">Projects</span>
+              Open Source <span className="text-[#EB4100]">Repositories</span>
             </h2>
             <p className="text-[#EFEFEF]/60 text-sm sm:text-base font-sans leading-relaxed">
-              Real production work and personal builds.
+              Public repositories, personal builds and experiments from GitHub.
             </p>
           </div>
 

@@ -18,8 +18,11 @@ import { NormalNavbar } from "@/components/normal-navbar";
 import { HeroSection } from "@/components/hero-section";
 import { JourneySection } from "@/components/journey-section";
 import { GithubSection } from "@/components/github-section";
+import { ProjectsSection } from "@/components/projects-section";
 import { ShowcaseProjectsSection } from "@/components/showcase-projects-section";
 import { TechStackSection } from "@/components/techstack-section";
+import { BlogSection } from "@/components/blog-section";
+import { VideoResumeSection } from "@/components/video-resume-section";
 import { ContactSection } from "@/components/contact-section";
 import { FooterSection } from "@/components/footer-section";
 
@@ -87,9 +90,15 @@ export default function VSCodePage() {
         <SectionDivider />
         <GithubSection />
         <SectionDivider />
+        <ProjectsSection />
+        <SectionDivider />
         <ShowcaseProjectsSection />
         <SectionDivider />
         <TechStackSection />
+        <SectionDivider />
+        <BlogSection />
+        <SectionDivider />
+        <VideoResumeSection />
         <SectionDivider />
         <ContactSection />
         <FooterSection />
