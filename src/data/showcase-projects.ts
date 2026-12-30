@@ -8,33 +8,46 @@ export interface ShowcaseProject {
   githubUrl?: string;
   year?: string;
   role?: string;
+  problem?: string;
   features?: string[];
   highlights?: string[];
+  challenges?: string[];
 }
 
 export const showcaseProjects: ShowcaseProject[] = [
   {
     id: 1,
     name: "EventHive",
-    description:
-      "EventHive is a backend application designed to power an event management platform. Built with Node.js, Express.js, TypeScript, and PostgreSQL, it provides a structured REST API for managing event-related data and operations. The project follows a layered architecture to separate routes, controllers, and business logic, making the codebase easier to maintain and extend.",
-    stack: ["Node.js", "Express.js", "TypeScript", "PostgreSQL", "Postman"],
-    image: "/projects-image/event-hive.png",
-    url: "https://github.com/mdfahim18/B8A2",
-    githubUrl: "https://github.com/mdfahim18/B8A3",
     year: "2025",
     role: "Backend Developer",
-    features: [
-      "Layered architecture with routes, controllers, and services",
-      "JWT authentication with role-based access control",
-      "Input validation and structured error handling",
-      "Fully documented REST API tested in Postman",
-    ],
+    description:
+      "EventHive is a scalable, modular backend platform for managing community events, ticket reservations with seat-count inventory, and role-based event organization. Built with a feature-based layered architecture (route → controller → service) and raw parameterized SQL on PostgreSQL, it provides a structured REST API that is easy to maintain and extend.",
+    problem:
+      "Organizers needed a reliable way to publish and manage community events, while attendees needed a simple flow to browse events, book tickets with accurate seat inventory, and cancel bookings—without double-booking or inconsistent data. EventHive solves this with stateless JWT auth, role-based access (attendee/organizer), and transactional seat handling.",
     highlights: [
-      "Separation of concerns for easier maintenance and extension",
-      "PostgreSQL persistence with typed query layer",
-      "Scales cleanly from prototype to production traffic",
+      "Layered architecture with routes, controllers, and services",
+      "Stateless JWT authentication with role-based access control (attendee vs organizer)",
+      "Attendees can browse events, book tickets, view booking history, and cancel bookings",
+      "Organizers can create, update, and delete only their own events",
+      "Seat-count inventory: booking deducts available seats; cancellation restores them",
+      "Validation with Zod and structured success/error response patterns",
+      "PostgreSQL with raw parameterized SQL (no ORM) and typed query layer",
+      "Cascade delete for cancelled bookings; events with confirmed bookings cannot be deleted",
+      "HTTP status codes used precisely (401/403/404/409/400) for auth, role, ownership, and conflicts",
+      "REST API fully tested in Postman; scales cleanly from prototype to production traffic",
     ],
+    challenges: [
+      "Preventing double-booking and overselling by keeping available_seats consistent on booking and cancellation",
+      "Recalculating available_seats correctly when an organizer changes total_seats (blocked if below sold tickets)",
+      "Enforcing ownership checks beyond roles (organizer cannot edit/delete another organizer's event; user cannot cancel someone else's booking)",
+      "Blocking organizers from booking their own events and attendees from organizer-only actions with correct 403 responses",
+      "Handling cascade rules: events with confirmed bookings cannot be deleted, while cancelled bookings are removed with the event",
+      "Keeping error responses consistent across validation, auth, ownership, and business-rule failures",
+    ],
+    stack: ["Node.js", "Express.js", "TypeScript", "PostgreSQL", "Postman"],
+    image: "/projects-image/event-hive.png",
+    url: "https://eventhive-assignment-2.vercel.app/",
+    githubUrl: "https://github.com/mdfahim18/B8A2",
   },
   {
     id: 7,
