@@ -25,6 +25,7 @@ export function VideoResumeSection() {
   const [videoEnded, setVideoEnded] = useState(false);
   const [duration, setDuration] = useState(Infinity);
   const [videoError, setVideoError] = useState(false);
+  const [autoPlayNext, setAutoPlayNext] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const activePart: VideoPart = videoParts[activeIndex];
   const source = getVideoSource(activePart.videoUrl);
@@ -39,19 +40,51 @@ export function VideoResumeSection() {
         )
       : [];
 
-  const selectPart = (index: number) => {
+  const handleSelectPart = (index: number) => {
     setActiveIndex(index);
     setIsPlaying(false);
     setCurrentTime(0);
     setVideoEnded(false);
     setDuration(Infinity);
     setVideoError(false);
+    setAutoPlayNext(false);
     videoRef.current?.pause();
+  };
+
+  const handleVideoEnded = () => {
+    const isLast = activeIndex >= videoParts.length - 1;
+    if (!isLast) {
+      setAutoPlayNext(true);
+      setActiveIndex(activeIndex + 1);
+      setIsPlaying(true);
+      setVideoEnded(false);
+      setCurrentTime(0);
+      setDuration(Infinity);
+      setVideoError(false);
+    } else {
+      setAutoPlayNext(false);
+      setActiveIndex(0);
+      setIsPlaying(false);
+      setVideoEnded(true);
+      setCurrentTime(0);
+      setDuration(Infinity);
+      setVideoError(false);
+    }
   };
 
   const handleVideoError = () => {
     setVideoError(true);
   };
+
+  useEffect(() => {
+    if (isPlaying && autoPlayNext) {
+      const t = setTimeout(() => {
+        videoRef.current?.play().catch(() => {});
+        setAutoPlayNext(false);
+      }, 50);
+      return () => clearTimeout(t);
+    }
+  }, [activeIndex, isPlaying, autoPlayNext]);
 
   useEffect(() => {
     if (activePart.videoUrl.includes(" ")) {
@@ -104,7 +137,7 @@ export function VideoResumeSection() {
                 type="button"
                 role="tab"
                 aria-selected={index === activeIndex}
-                onClick={() => selectPart(index)}
+                onClick={() => handleSelectPart(index)}
                 className={`${tabClass(index === activeIndex)} min-w-[220px]`}
               >
                 <span
@@ -140,7 +173,7 @@ export function VideoResumeSection() {
                 type="button"
                 role="tab"
                 aria-selected={index === activeIndex}
-                onClick={() => selectPart(index)}
+                onClick={() => handleSelectPart(index)}
                 className={`${tabClass(index === activeIndex)} flex items-start gap-3`}
               >
                 <span
@@ -258,7 +291,7 @@ export function VideoResumeSection() {
                         onLoadedMetadata={(e) =>
                           setDuration(e.currentTarget.duration)
                         }
-                        onEnded={() => setVideoEnded(true)}
+                        onEnded={handleVideoEnded}
                         onPlay={() => setVideoEnded(false)}
                         onError={handleVideoError}
                         onLoadedData={() => setVideoError(false)}
