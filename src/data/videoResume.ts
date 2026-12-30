@@ -1,18 +1,12 @@
-export interface VideoOverlay {
-  image: string;
-  caption?: string;
-  start: number; // seconds
-  end: number; // seconds
-  position?: { x: number; y: number; width: number }; // center x,y and width, in % of player
-}
-
 export interface VideoPart {
   id: string;
   number: string;
   title: string;
   description: string;
   videoUrl: string;
-  overlays?: VideoOverlay[];
+  bannerImage?: string;
+  bannerTitle?: string;
+  bannerSubtitle?: string;
 }
 
 export const videoParts: VideoPart[] = [
@@ -22,15 +16,10 @@ export const videoParts: VideoPart[] = [
     title: "Who I Am",
     description: "A short intro — who I am and what I do.",
     videoUrl: "/videos/part-1.mp4",
-    overlays: [
-      {
-        image: "/video-overlays/Video-1-image.jpg",
-        caption: "",
-        start: 8,
-        end: 10,
-        position: { x: 50, y: 50, width: 100 },
-      },
-    ],
+    bannerImage: "/video-overlays/Video-1-image.jpg",
+    bannerTitle: "Who I Am — Sylhet, Bangladesh",
+    bannerSubtitle:
+      "Software Engineer & Full-Stack Developer from Sylhet, Bangladesh",
   },
   {
     id: "what-im-doing",

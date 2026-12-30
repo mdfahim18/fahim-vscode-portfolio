@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { videoParts, type VideoPart } from "@/data/videoResume";
 
@@ -20,30 +20,15 @@ function getVideoSource(url: string): { type: "youtube" | "mp4"; src: string } |
 
 export function VideoResumeSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [currentTime, setCurrentTime] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [videoError, setVideoError] = useState(false);
-  const [videoEnded, setVideoEnded] = useState(false);
-  const [duration, setDuration] = useState(Infinity);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
   const activePart: VideoPart = videoParts[activeIndex];
   const source = getVideoSource(activePart.videoUrl);
 
-  const activeOverlay =
-    !videoEnded &&
-    activePart.overlays?.find(
-      (o) =>
-        currentTime >= o.start &&
-        currentTime < o.end &&
-        currentTime < duration
-    );
-
   const selectPart = (index: number) => {
     setActiveIndex(index);
-    setCurrentTime(0);
+    setIsPlaying(false);
     setVideoError(false);
-    setVideoEnded(false);
-    setDuration(Infinity);
-    videoRef.current?.pause();
   };
 
   const handleVideoError = () => {
@@ -177,8 +162,8 @@ export function VideoResumeSection() {
           <div className="mt-6 lg:mt-0">
             <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-[#080808]">
               {/* Corner accents */}
-              <span className="absolute top-2 left-2 z-10 h-3 w-3 border-t border-l border-[#EB4100]/60 pointer-events-none" />
-              <span className="absolute bottom-2 right-2 z-10 h-3 w-3 border-b border-r border-[#EB4100]/60 pointer-events-none" />
+              <span className="absolute top-2 left-2 z-20 h-3 w-3 border-t border-l border-[#EB4100]/60 pointer-events-none" />
+              <span className="absolute bottom-2 right-2 z-20 h-3 w-3 border-b border-r border-[#EB4100]/60 pointer-events-none" />
 
               {source === null ? (
                 <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-center">
@@ -203,48 +188,66 @@ export function VideoResumeSection() {
                 />
               ) : (
                 <>
-                  <video
-                    key={source.src}
-                    ref={videoRef}
-                    src={activePart.videoUrl}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    onTimeUpdate={(e) =>
-                      setCurrentTime(e.currentTarget.currentTime)
-                    }
-                    onError={handleVideoError}
-                    onLoadedData={() => setVideoError(false)}
-                    onLoadedMetadata={(e) =>
-                      setDuration(e.currentTarget.duration)
-                    }
-                    onEnded={() => setVideoEnded(true)}
-                    onPlay={() => setVideoEnded(false)}
-                    className="w-full h-full object-cover bg-black"
-                  />
-                  {videoError && activePart.videoUrl && (
-                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/80 p-4 text-center">
-                      <p className="text-sm text-[#EFEFEF]/80">
-                        Video failed to load. Check that
-                        /public/videos/part-1.mp4 exists.
-                      </p>
+                  {activePart.bannerImage && !isPlaying && (
+                    <div
+                      className="absolute inset-0 z-10 cursor-pointer"
+                      onClick={() => setIsPlaying(true)}
+                    >
+                      <img
+                        src={activePart.bannerImage}
+                        alt=""
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/40" />
+                      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-3 px-5 sm:px-8 text-center">
+                        <span className="text-[10px] sm:text-xs font-semibold tracking-[0.2em] text-[#EB4100] uppercase">
+                          Video Resume
+                        </span>
+                        <h3 className="text-lg sm:text-2xl font-bold text-[#EFEFEF] leading-tight">
+                          {activePart.bannerTitle ?? activePart.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-[#EFEFEF]/70 max-w-lg leading-relaxed">
+                          {activePart.bannerSubtitle ??
+                            activePart.description}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setIsPlaying(true);
+                          }}
+                          className="mt-1 inline-flex items-center justify-center gap-2 rounded-md bg-[#EB4100] hover:bg-[#c73700] text-black font-semibold px-5 py-3 text-sm cursor-pointer w-full sm:w-auto"
+                        >
+                          <Play className="w-4 h-4" fill="currentColor" /> Play
+                          Video
+                        </button>
+                      </div>
                     </div>
                   )}
-                </>
-              )}
 
-              {activeOverlay && (
-                <img
-                  src={activeOverlay.image}
-                  alt={activeOverlay.caption || "overlay"}
-                  className="pointer-events-none absolute z-10 h-auto object-contain"
-                  style={{
-                    left: `${activeOverlay.position?.x ?? 50}%`,
-                    top: `${activeOverlay.position?.y ?? 50}%`,
-                    width: `${activeOverlay.position?.width ?? 100}%`,
-                    transform: "translate(-50%, -50%)",
-                  }}
-                />
+                  {(isPlaying || !activePart.bannerImage) && (
+                    <>
+                      <video
+                        key={source.src}
+                        src={activePart.videoUrl}
+                        controls
+                        autoPlay
+                        playsInline
+                        onError={handleVideoError}
+                        onLoadedData={() => setVideoError(false)}
+                        className="w-full h-full object-cover bg-black"
+                      />
+                      {videoError && activePart.videoUrl && (
+                        <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/80 p-4 text-center">
+                          <p className="text-sm text-[#EFEFEF]/80">
+                            Video failed to load. Check that
+                            /public/videos/part-1.mp4 exists.
+                          </p>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </>
               )}
             </div>
 
