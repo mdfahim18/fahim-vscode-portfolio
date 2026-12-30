@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 
 export function HeroSection() {
   return (
@@ -46,7 +46,7 @@ export function HeroSection() {
               I build production-grade web apps with Next.js &amp; TypeScript.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full sm:w-auto">
               <button
                 type="button"
                 className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 text-sm font-medium text-[#030303] bg-[#EB4100] hover:bg-[#c73700] rounded-md transition-colors"
@@ -58,6 +58,13 @@ export function HeroSection() {
                 className="flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 text-sm font-medium text-[#EFEFEF] border border-[#EFEFEF]/20 hover:border-[#EB4100]/60 hover:text-[#EB4100] rounded-md transition-colors bg-transparent cursor-pointer"
               >
                 Know Me Better
+              </a>
+              <a
+                href="#video-resume"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-[#EB4100]/60 text-[#EFEFEF] hover:border-[#EB4100] hover:text-[#EB4100] text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 transition-colors cursor-pointer w-full sm:w-auto"
+              >
+                <Play size={14} fill="currentColor" />
+                Watch Video Resume
               </a>
             </div>
 
