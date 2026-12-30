@@ -232,11 +232,33 @@ export const showcaseProjects: ShowcaseProject[] = [
   {
     id: 6,
     name: "Unsplash Image Gallery",
+    year: "2025",
+    role: "Frontend Developer",
     description:
-      "A sleek image gallery app powered by the Unsplash API. Users can search and explore high-quality, royalty-free photos in a fully responsive interface with fast image loading, clean grid layouts, and smooth browsing across desktop and mobile.",
-    stack: ["React", "Tailwind CSS", "Unsplash API"],
+      "A sleek image gallery app powered by the Unsplash API. Built with React, Context API and a custom Axios hook, users can search collections and explore high-quality photos in a clean, responsive interface with loading and error states.",
+    problem:
+      "Finding and browsing curated Unsplash collections usually means juggling raw API URLs and prop-heavy state. This project solves that by wrapping Unsplash collection search in a custom useAxios hook and sharing response, loading and fetchData through Context API, so Search and Images components stay clean and decoupled.",
+    highlights: [
+      "Search Unsplash collections by keyword in real time",
+      "Custom useAxios hook managing response, loading and error states",
+      "Context API (ImagesContext) sharing data and fetchData without prop drilling",
+      "Initial collection fetch on mount with query support (e.g. cats)",
+      "Search button automatically disabled when input is empty",
+      "Displays collection preview photos using item.urls.small in a responsive gallery",
+      "Centralized axios.defaults.baseURL configured for https://api.unsplash.com",
+      "Clean, reusable component split: Search, Images, Image and useAxios",
+    ],
+    challenges: [
+      "Designing a reusable custom hook (useAxios) to handle async API calls and loading/error states",
+      "Avoiding prop drilling by wiring fetchData and response through React Context",
+      "Mapping nested Unsplash collection preview_photos safely into the gallery UI",
+      "Handling empty search input (disabling submit) and clearing input after search",
+      "Keeping the gallery responsive while loading external images",
+    ],
+    stack: ["React", "JavaScript", "Context API", "Axios", "Unsplash API", "CSS"],
     image: "/projects-image/unsplash-image.png",
     url: "https://my-react-unsplash-image-project.netlify.app/",
+    githubUrl: "https://github.com/mdfahim18/react-unsplash-image-project",
   },
   {
     id: 8,
