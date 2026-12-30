@@ -123,11 +123,40 @@ export const showcaseProjects: ShowcaseProject[] = [
   {
     id: 4,
     name: "Shadcn Dashboard",
+    year: "2025",
+    role: "Frontend Developer",
     description:
-      "A modern, responsive dashboard interface built with Shadcn UI and Tailwind CSS. It features a clean layout with sidebar navigation, summary cards, data tables and charts for visualizing analytics, designed to be a reusable dashboard foundation for web applications.",
-    stack: ["Next.js", "React", "Tailwind CSS", "Shadcn UI"],
+      "A responsive and modern dashboard interface built with Next.js, React, Tailwind CSS and Shadcn UI for managing data and insights. It provides reusable stat cards with Lucide icons, TanStack Table-powered data tables with pagination, and Recharts bar charts for monthly analytics, forming a clean dashboard foundation for web applications.",
+    problem:
+      "Dashboards often need a consistent, reusable UI foundation to show stats, tables and charts without rebuilding components on every page. This project solves that by providing a clean Shadcn UI dashboard starter with reusable cards, paginated data tables and responsive chart components.",
+    highlights: [
+      "Responsive Shadcn UI dashboard layout",
+      "Reusable stat Card component with Lucide icon, amount and description",
+      "TanStack Table data tables with pagination and Shadcn Table styling",
+      "Recharts bar chart for monthly analytics with dollar-formatted axis",
+      "Utility-first styling with Tailwind CSS and cn() helper (clsx + tailwind-merge)",
+      "Clean, modern and user-friendly interface for managing data and insights",
+      "Built with Next.js, React, TypeScript and Tailwind CSS",
+    ],
+    challenges: [
+      "Designing reusable, consistent UI components (cards, tables, charts) with Shadcn UI",
+      "Wiring TanStack Table pagination and column rendering with Shadcn Table primitives",
+      "Integrating Recharts bar charts responsively with custom axis formatting",
+      "Maintaining a clean utility layer (cn / clsx / tailwind-merge) across components",
+      "Keeping the dashboard responsive and readable across screen sizes",
+    ],
+    stack: [
+      "Next.js",
+      "React",
+      "Tailwind CSS",
+      "Shadcn UI",
+      "TanStack Table",
+      "Recharts",
+      "Lucide React",
+    ],
     image: "/projects-image/shadecn-dashboard.png",
     url: "https://shadecn-dashboard-mu.vercel.app/",
+    githubUrl: "https://github.com/mdfahim18",
   },
   {
     id: 2,
