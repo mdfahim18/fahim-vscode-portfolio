@@ -92,11 +92,33 @@ export const showcaseProjects: ShowcaseProject[] = [
   {
     id: 3,
     name: "Weather App",
+    year: "2025",
+    role: "Frontend Developer",
     description:
-      "This is a simple weather application built with Next.js, Tailwind CSS, and TypeScript. It allows users to view the current weather of their location as well as search for weather information in other locations. Features include current weather conditions for the user's location, searching weather in other locations, converting temperature from Kelvin to Celsius, converting wind speed from m/s to km/h, and determining day or night in the specified location.",
+      "A simple weather application built with Next.js, Tailwind CSS and TypeScript. Users can view the current weather of their own location and search for weather information in other locations, with smart unit conversions and a clean, responsive interface.",
+    problem:
+      "Checking the weather should be quick and readable. This app solves that by showing current conditions for the user's location instantly and letting them search any other city, while converting raw API values (Kelvin and m/s) into familiar units (Celsius and km/h) and showing day or night correctly for the searched location.",
+    highlights: [
+      "Displays current weather conditions for the user's location",
+      "Search weather information for other locations",
+      "Converts temperature from Kelvin to Celsius",
+      "Converts wind speed from meters per second to kilometers per hour",
+      "Determines whether it is day or night in the specified location",
+      "Uses Next.js API fetching with a weather provider (OpenWeatherMap)",
+      "API key kept in .env.local as NEXT_PUBLIC_WEATHER_API_KEY",
+      "Responsive UI built with Tailwind CSS and typed with TypeScript",
+    ],
+    challenges: [
+      "Converting raw API units (Kelvin, m/s) into human-friendly Celsius and km/h",
+      "Detecting day vs night reliably for the searched location",
+      "Handling location-based weather and city search with a clean loading state",
+      "Keeping the API key configuration clear via .env.local",
+      "Making the layout responsive and readable across devices",
+    ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Axios", "React Query"],
     image: "/projects-image/weather-app.png",
     url: "https://nextjs-weather-app-indol.vercel.app/",
+    githubUrl: "https://github.com/mdfahim18/nextjs-weather-app",
   },
   {
     id: 4,
