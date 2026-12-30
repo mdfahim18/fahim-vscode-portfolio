@@ -112,10 +112,29 @@ export const videoParts: VideoPart[] = [
     ],
   },
   {
-    id: "skills-future",
+    id: "4",
     number: "04",
     title: "Skills & Future Plans",
-    description: "My core stack, focus and what's next.",
-    videoUrl: "",
+    description:
+      "My core stack, strong system design and what's next — building production-grade software end to end.",
+    videoUrl: "/videos/part-4.mp4",
+    bannerImage: "/video-overlays/Video-4-banner-image.png",
+    bannerTitle: "Skills & Future Plans",
+    bannerSubtitle:
+      "Production-grade software · Strong system design · Scalable architecture · Open to opportunities",
+    overlays: [
+      {
+        image: "/video-overlays/Video-4-system-image.png",
+        start: 7,
+        end: 8,
+        position: { x: 50, y: 82, width: 34 },
+      },
+      {
+        image: "/video-overlays/Video-4-growth-image.png",
+        start: 13,
+        end: 14,
+        position: { x: 50, y: 82, width: 34 },
+      },
+    ],
   },
 ];
