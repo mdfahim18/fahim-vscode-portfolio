@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import { videoParts, type VideoPart } from "@/data/videoResume";
 
@@ -27,8 +27,45 @@ export function VideoResumeSection() {
   const [videoError, setVideoError] = useState(false);
   const [autoPlayNext, setAutoPlayNext] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const tabsRef = useRef<HTMLDivElement | null>(null);
+  const tabsRafRef = useRef<number | null>(null);
+  const [tabsScroll, setTabsScroll] = useState({ progress: 0, visible: 1 });
   const activePart: VideoPart = videoParts[activeIndex];
   const source = getVideoSource(activePart.videoUrl);
+
+  const updateTabsScroll = useCallback(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setTabsScroll({
+      progress:
+        max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0,
+      visible:
+        el.scrollWidth > 0
+          ? Math.min(1, el.clientWidth / el.scrollWidth)
+          : 1,
+    });
+  }, []);
+
+  const handleTabsScroll = () => {
+    if (tabsRafRef.current !== null) return;
+    tabsRafRef.current = requestAnimationFrame(() => {
+      tabsRafRef.current = null;
+      updateTabsScroll();
+    });
+  };
+
+  useEffect(() => {
+    const raf = requestAnimationFrame(updateTabsScroll);
+    window.addEventListener("resize", updateTabsScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", updateTabsScroll);
+      if (tabsRafRef.current !== null) {
+        cancelAnimationFrame(tabsRafRef.current);
+      }
+    };
+  }, [updateTabsScroll]);
 
   const activeOverlays =
     isPlaying && !videoEnded
@@ -127,9 +164,11 @@ export function VideoResumeSection() {
         <div className="mt-10 lg:grid lg:grid-cols-[320px_1fr] lg:gap-8">
           {/* Mobile/tablet: horizontal scrollable tabs */}
           <div
+            ref={tabsRef}
             role="tablist"
             aria-label="Video resume parts"
-            className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 lg:hidden"
+            onScroll={handleTabsScroll}
+            className="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 sm:-mx-6 sm:px-6 scroll-pl-4 sm:scroll-pl-6 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden lg:hidden"
           >
             {videoParts.map((part, index) => (
               <button
@@ -138,7 +177,7 @@ export function VideoResumeSection() {
                 role="tab"
                 aria-selected={index === activeIndex}
                 onClick={() => handleSelectPart(index)}
-                className={`${tabClass(index === activeIndex)} min-w-[220px]`}
+                className={`${tabClass(index === activeIndex)} w-[220px] shrink-0 snap-start`}
               >
                 <span
                   className={`text-[10px] font-bold tracking-tighter ${
@@ -159,6 +198,20 @@ export function VideoResumeSection() {
                 </span>
               </button>
             ))}
+          </div>
+
+          {/* Mobile/tablet: custom scroll progress bar */}
+          <div
+            aria-hidden="true"
+            className="relative mt-1 mb-1 h-[3px] w-full overflow-hidden rounded-full bg-white/10 lg:hidden"
+          >
+            <div
+              className="absolute top-0 h-full rounded-full bg-[#EB4100]"
+              style={{
+                width: `${tabsScroll.visible * 100}%`,
+                left: `${tabsScroll.progress * (1 - tabsScroll.visible) * 100}%`,
+              }}
+            />
           </div>
 
           {/* Desktop: vertical tab list */}
